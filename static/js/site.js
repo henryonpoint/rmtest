@@ -42,8 +42,10 @@
   addEventListener('scroll', function () { onScroll(scrollY); }, { passive: true });
   onScroll(scrollY);
 
+  function pageInit() {
   /* ---------- Lazy YouTube (privacy-enhanced, loads only on click) ---------- */
   $$('[data-video]').forEach(function (btn) {
+    if (window.RM_PREVIEW) { btn.addEventListener('click', function () { var l = btn.parentElement.querySelector('.label') || document.createElement('span'); l.className = 'label'; l.textContent = 'Video plays on the live site'; btn.parentElement.appendChild(l); }); return; }
     btn.addEventListener('click', function () {
       var f = document.createElement('iframe');
       f.src = btn.dataset.video + (btn.dataset.video.indexOf('?') > -1 ? '&' : '?') + 'autoplay=1&rel=0';
@@ -55,11 +57,11 @@
   });
 
   /* ---------- Testimonials rotator ---------- */
-  var slides = $$('.t-slide'), dots = $$('.t-dots button'), ti = 0, tt;
+  var slides = $$('.t-slide'), dots = $$('.t-dots button'), ti = 0; clearTimeout(window.__rmTT);
   function showT(i) {
     slides.forEach(function (s, k) { s.classList.toggle('on', k === i); });
     dots.forEach(function (d, k) { d.setAttribute('aria-current', k === i ? 'true' : 'false'); });
-    ti = i; clearTimeout(tt); if (!reduce && slides.length > 1) tt = setTimeout(function () { showT((ti + 1) % slides.length); }, 7000);
+    ti = i; clearTimeout(window.__rmTT); if (!reduce && slides.length > 1) window.__rmTT = setTimeout(function () { showT((ti + 1) % slides.length); }, 7000);
   }
   dots.forEach(function (d, k) { d.addEventListener('click', function () { showT(k); }); });
   if (slides.length) showT(0);
@@ -72,6 +74,9 @@
     row.addEventListener('pointermove', function (e) { if (!down) return; var dx = e.clientX - sx; if (Math.abs(dx) > 4) moved = true; row.scrollLeft = sl - dx; });
     row.addEventListener('click', function (e) { if (moved) { e.preventDefault(); moved = false; } }, true);
   });
+
+  formsInit();
+  }
 
   /* ---------- Ads and analytics: source capture + conversions ---------- */
   function track(name, params) {
@@ -96,7 +101,9 @@
     var a = e.target.closest && e.target.closest('a[href^="tel:"],a[href^="sms:"]');
     if (a) track(a.href.indexOf('sms:') === 0 ? 'sms_click' : 'phone_click', { number: a.href.replace(/^(tel|sms):/, ''), page: location.pathname });
   });
+  function formsInit() {
   $$('form[data-contact]').forEach(function (form) {
+    if (window.RM_PREVIEW) { form.addEventListener('submit', function (e) { e.preventDefault(); form.querySelector('.form-status').textContent = 'Design preview: the form is switched off here. On the live site this sends the request to the firm.'; }); return; }
     Object.keys(src).forEach(function (k) {
       var i = document.createElement('input'); i.type = 'hidden'; i.name = 'src_' + k; i.value = src[k]; form.appendChild(i);
     });
@@ -114,6 +121,7 @@
         .finally(function () { btn.disabled = false; s.focus(); });
     });
   });
+  }
 
   /* ---------- Motion ---------- */
   function startMotion() {
@@ -133,6 +141,7 @@
       $$('a[href^="#"]').forEach(function (a) { a.addEventListener('click', function (e) { var t = $(a.getAttribute('href')); if (t) { e.preventDefault(); lenis.scrollTo(t, { offset: -90 }); } }); });
     }
 
+    window.__rmMotionPage = function () {
     /* Split headings into lines that rise into place */
     function splitIn(el, delay) {
       if (!window.SplitText) { g.from(el, { y: 30, opacity: 0, duration: 1, ease: 'power3.out', delay: delay || 0, scrollTrigger: { trigger: el, start: 'top 88%' } }); return; }
@@ -185,7 +194,7 @@
       /* three.js ember field, desktop only, after the page is idle */
       var canvas = $('.hero-fx');
       if (canvas && desktop && window.WebGLRenderingContext) {
-        var go = function () { import('/js/hero3d.js').then(function (m) { m.start(canvas); }).catch(function () {}); };
+        var go = function () { import(new URL('js/hero3d.js', document.baseURI === location.href && !window.RM_PREVIEW ? location.origin + '/' : document.baseURI).href).then(function (m) { m.start(canvas); }).catch(function () {}); };
         'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 2500 }) : setTimeout(go, 1200);
       }
     }
@@ -220,7 +229,16 @@
     /* Cards lift in with a stagger */
     ST.batch('.grid > .card, .grid > .attorney, .result, .office', { start: 'top 92%', onEnter: function (els) { g.from(els, { y: 34, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.07 }); } });
 
+    };
+    window.__rmMotionPage();
     addEventListener('load', function () { ST.refresh(); });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startMotion); else startMotion();
+  function boot() { pageInit(); startMotion(); }
+  window.__rmReinit = function () {
+    if (window.ScrollTrigger) ScrollTrigger.getAll().forEach(function (t) { t.kill(); });
+    if (window.gsap) gsap.killTweensOf('*');
+    pageInit();
+    if (window.__rmMotionPage && !reduce) { window.__rmMotionPage(); ScrollTrigger.refresh(); } else { $$('.reveal').forEach(function (e) { e.style.opacity = 1; e.style.transform = 'none'; }); }
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
