@@ -28,12 +28,10 @@
     });
   });
 
-  /* Header: solid after scrolling, hides on the way down, returns on the way up */
+  /* Header: stays put; solid after scrolling */
   var lastY = 0;
   function onScroll(y) {
     header.classList.toggle('scrolled', y > 40);
-    if (!nav.classList.contains('open')) header.classList.toggle('hide', y > 400 && y > lastY + 4);
-    if (y < lastY - 4) header.classList.remove('hide');
     lastY = y;
     var bar = $('.progress');
     if (bar) { var h = document.body.scrollHeight - innerHeight; bar.style.transform = 'scaleX(' + Math.min(1, y / Math.max(1, h)) + ')'; }
