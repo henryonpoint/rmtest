@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% from "macros.html" import crumbs %}
+{% block content %}
+<section class="page-hero on-dark">
+ <div class="wrap">
+  {{ crumbs(page.crumbs) }}
+  <span class="eyebrow">Hear from our clients</span>
+  <h1>{{ page.h1 }}</h1>
+ </div>
+</section>
+<section class="section">
+ <div class="wrap">
+  <div class="grid g3">
+  {% for v in videos %}
+   <div class="reveal">
+    <div class="video-frame"><img src="https://i.ytimg.com/vi/{{ v.id }}/hqdefault.jpg" alt="" loading="lazy"><button type="button" data-video="https://www.youtube-nocookie.com/embed/{{ v.id }}" aria-label="Play video: {{ v.title }}"><span class="play"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button></div>
+    <p style="margin:.7em 0 0;font-size:.95rem;color:var(--muted)">{{ v.title }}</p>
+   </div>
+  {% endfor %}
+  </div>
+ </div>
+</section>
+{% if testimonials %}
+<section class="section bg-paper">
+ <div class="wrap">
+  <div class="section-head"><div><span class="eyebrow">In their own words</span><h2>Client reviews</h2></div></div>
+  <div class="grid g2">
+  {% for t in testimonials %}<figure class="quote" style="margin:0"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“{{ t.text }}”</blockquote><figcaption><cite>{{ t.name }}</cite></figcaption></figure>{% endfor %}
+  </div>
+ </div>
+</section>
+{% endif %}
+<section class="section-sm"><div class="wrap"><p class="disclaimer-note" style="margin:0">Client testimonials and endorsements do not constitute a guarantee, warranty, or prediction regarding the outcome of your legal matter. Prior results do not guarantee a similar outcome.</p></div></section>
+{% endblock %}

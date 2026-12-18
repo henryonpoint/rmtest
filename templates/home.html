@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+{% from "macros.html" import contact_form, img %}
+{% block content %}
+<section class="hero on-dark" aria-labelledby="hero-h">
+  <div class="hero-media"><img src="{{ home.hero_img }}" alt="Sean Roberts and Clive Markland, founding attorneys of Roberts Markland LLP" fetchpriority="high" decoding="async" width="1600" height="1112"></div>
+  <canvas class="hero-fx" aria-hidden="true"></canvas>
+  <div class="wrap">
+   <div class="hero-copy">
+    <span class="eyebrow hero-in">Houston · Denver · Los Angeles</span>
+    <div class="slogan" role="img" aria-label="Let us fight for you. (The word speak is crossed out and replaced with fight.)">
+     <svg viewBox="0 0 606 191" aria-hidden="true" focusable="false">
+      <defs>
+       <clipPath id="clipW"><rect id="cwR" x="0" y="0" width="606" height="191"/></clipPath>
+       <clipPath id="clipS"><rect id="csR" x="0" y="0" width="606" height="191"/></clipPath>
+       <clipPath id="clipF"><rect id="cfR" x="0" y="0" width="606" height="191"/></clipPath>
+      </defs>
+      <use href="/img-slogan.svg#sl-white" clip-path="url(#clipW)"/>
+      <use href="/img-slogan.svg#sl-scribble" clip-path="url(#clipS)"/>
+      <g class="sl-fight"><use href="/img-slogan.svg#sl-fight" clip-path="url(#clipF)"/></g>
+     </svg>
+    </div>
+    <h1 id="hero-h" class="hero-h1 hero-in">Experienced Houston Personal Injury Attorneys</h1>
+    <p class="lede hero-in">When you hire Roberts Markland, you get the full weight of the firm’s resources behind your case, from the first call to the final collection.</p>
+    <div class="hero-actions hero-in">
+      <a class="btn btn-primary" href="/contact-us/">Contact us today <span class="arrow" aria-hidden="true"></span></a>
+      <a class="btn btn-ghost" href="tel:{{ site.main_tel }}">Call {{ site.main_phone }}</a>
+    </div>
+   </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true">Scroll<span></span></div>
+</section>
+
+<div class="trust on-dark">
+ <div class="wrap">
+  <div><strong><span data-count="125">125</span>+ years</strong><span>combined litigation experience</span></div>
+  <div><strong>$<span data-count="81">81</span>M</strong><span>wrongful death verdict</span></div>
+  <div><strong><span data-count="3">3</span> offices</strong><span>Houston, Denver, Los Angeles</span></div>
+  <div><strong>24/7</strong><span>phones answered, every day</span></div>
+ </div>
+</div>
+<section class="press" aria-label="Media coverage">
+ <p>As covered by</p>
+ <div class="ticker-mask"><div class="ticker">
+  {% for _ in range(2) %}
+  <ul{% if loop.index == 2 %} aria-hidden="true"{% endif %}>
+   {% for l in [('abc13','ABC13'),('ksat','KSAT 12'),('fox26','FOX 26 Houston'),('hbj','Houston Business Journal'),('defender','Defender Network'),('npr','Houston Public Media / NPR'),('kprc','KPRC 2'),('houston-style','Houston Style Magazine')] %}
+   <li><a href="/newsroom/"{% if _ %} tabindex="-1"{% endif %}><img src="/media/press/{{ l[0] }}.png" alt="{{ l[1] if not _ else '' }}" loading="lazy" decoding="async"></a></li>
+   {% endfor %}
+  </ul>
+  {% endfor %}
+ </div></div>
+</section>
+
+<section class="section" aria-labelledby="diff-h">
+ <div class="wrap split">
+  <div>
+    <span class="eyebrow reveal">The Roberts Markland difference</span>
+    <h2 id="diff-h" class="big-quote" data-split>We stick with our clients from the first call to <em>collection.</em></h2>
+    {% for p in home.difference %}<p class="reveal">{{ p }}</p>{% endfor %}
+  </div>
+  <div class="reveal">
+    <div class="video-frame" data-parallax>
+      <img src="https://i.ytimg.com/vi/{{ home.video }}/maxresdefault.jpg" alt="" loading="lazy">
+      <button type="button" data-video="https://www.youtube-nocookie.com/embed/{{ home.video }}" aria-label="Play video: Learn about the Roberts Markland difference"><span class="play"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>
+      <span class="label">Watch: the Roberts Markland difference</span>
+    </div>
+  </div>
+ </div>
+</section>
+
+<section class="reel" aria-labelledby="reel-h">
+ <div class="wrap reel-head">
+  <div class="section-head" style="margin:0">
+    <div><span class="eyebrow">Highlighted cases &amp; results</span><h2 id="reel-h" data-split>Results that hold wrongdoers accountable.</h2></div>
+    <a class="btn btn-ghost" href="/results/">View all results <span class="arrow" aria-hidden="true"></span></a>
+  </div>
+ </div>
+ <div class="reel-track">
+  {% for c in home.highlighted %}
+  <article class="reel-card"><span class="amt">{{ c.amt }}</span><span class="kind">{{ c.kind }}</span><p>{{ c.text }}</p></article>
+  {% endfor %}
+  {% for r in home.results %}
+  <article class="reel-card"><span class="amt">{{ r.amt }}</span><span class="kind">{{ 'Verdict' if 'erdict' in r.text else ('Judgment' if 'udgment' in r.text else 'Settlement') }}</span><p>{% if r.href %}<a href="{{ r.href }}">{{ r.text }}</a>{% else %}{{ r.text }}{% endif %}</p></article>
+  {% endfor %}
+  <a class="reel-card end" href="/results/" style="text-decoration:none"><h3>See every verdict and settlement</h3><span class="btn" style="background:#fff;color:var(--accent);margin-top:18px">All results <span class="arrow" aria-hidden="true"></span></span></a>
+ </div>
+ <p class="reel-note wrap">Prior results do not guarantee a similar outcome. Results do not reflect ordinary cases, and each case is evaluated on its own facts.</p>
+</section>
+
+<section class="section" aria-labelledby="pa-h">
+ <div class="wrap">
+  <div class="section-head">
+    <div><span class="eyebrow">Practice areas</span><h2 id="pa-h" data-split>Serious injuries deserve serious trial lawyers.</h2></div>
+    <a class="btn btn-ghost" href="/practice-areas/">All practice areas <span class="arrow" aria-hidden="true"></span></a>
+  </div>
+  <ul class="pa-list">
+  {% for p in home.practice %}
+   <li class="reveal"><a href="{{ p.href }}" data-img="{{ p.img or '' }}">
+     <span class="num">{{ '%02d' % loop.index }}</span>
+     <span><span class="name">{{ p.label }}</span><span class="desc">{{ p.text.split('. ')[0] }}.</span></span>
+     <span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 9h12M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+   </a></li>
+  {% endfor %}
+  </ul>
+ </div>
+ <div class="pa-float" aria-hidden="true">{% for p in home.practice if p.img %}<img src="{{ p.img }}" alt="" data-for="{{ p.img }}" loading="lazy">{% endfor %}</div>
+</section>
+
+<section class="section bg-ink on-dark" style="padding-bottom:90px" aria-labelledby="team-h">
+ <div class="wrap">
+  <div class="section-head">
+    <div><span class="eyebrow">Our attorneys</span><h2 id="team-h" data-split>Former judges. A former prosecutor. Trial lawyers.</h2></div>
+    <a class="btn btn-ghost" href="/our-attorneys/">Meet the team <span class="arrow" aria-hidden="true"></span></a>
+  </div>
+ </div>
+ <div class="team-row" tabindex="0" aria-label="Attorneys, scroll sideways">
+  {% for a in attorneys %}
+  <a class="attorney reveal" href="{{ a.path }}" draggable="false">
+    <div class="photo">{% if a.photo %}{{ img(a.photo, 'Portrait of ' ~ a.name) }}{% endif %}</div>
+    <h3>{{ a.name }}</h3><span>{{ a.role }}{% if a.tag %} · {{ a.tag }}{% endif %}</span>
+  </a>
+  {% endfor %}
+ </div>
+</section>
+
+<section class="section bg-ink on-dark" style="padding-top:40px;border-top:1px solid rgba(255,255,255,.06)" aria-labelledby="t-h">
+ <div class="wrap split" style="align-items:start">
+  <div>
+   <span class="eyebrow">In their own words</span>
+   <h2 id="t-h" data-split>Get the justice you deserve.</h2>
+   {% for p in home.search_copy %}<p class="reveal" style="color:var(--muted-on-dark)">{{ p }}</p>{% endfor %}
+   <a class="btn btn-ghost reveal" href="/testimonials/" style="margin-top:10px">View all testimonials <span class="arrow" aria-hidden="true"></span></a>
+  </div>
+  <div class="reveal">
+   <span class="quote-mark" aria-hidden="true">“</span>
+   <div class="t-stage" aria-live="polite">
+    {% for t in testimonials %}
+    <figure class="t-slide{% if loop.first %} on{% endif %}" style="margin:0"><div style="color:var(--gold);letter-spacing:3px;margin-bottom:18px" aria-label="5 out of 5 stars">★★★★★</div><blockquote>{{ t.text }}</blockquote><figcaption><cite>{{ t.name }}</cite></figcaption></figure>
+    {% endfor %}
+   </div>
+   <div class="t-dots">{% for t in testimonials %}<button type="button" aria-label="Show review {{ loop.index }}"{% if loop.first %} aria-current="true"{% endif %}></button>{% endfor %}</div>
+   <p style="font-size:.78rem;color:#7c838d;margin-top:28px">Client testimonials do not constitute a guarantee, warranty, or prediction regarding the outcome of your legal matter.</p>
+  </div>
+ </div>
+</section>
+
+<section class="section bg-paper" aria-labelledby="in-h">
+ <div class="wrap">
+  <div class="section-head">
+    <div><span class="eyebrow">Insights</span><h2 id="in-h" data-split>From our blog</h2></div>
+    <a class="btn btn-ghost" href="/blog/">View all <span class="arrow" aria-hidden="true"></span></a>
+  </div>
+  <div class="grid g3">
+   {% for p in posts %}
+   <article class="post reveal">
+     {% if p.image %}<a class="thumb" href="{{ p.path }}" tabindex="-1" aria-hidden="true">{{ img(p.image, '') }}</a>{% endif %}
+     <time datetime="{{ p.date[:10] }}">{{ p.date_fmt or p.date[:10] }}</time>
+     <h3><a href="{{ p.path }}">{{ p.title }}</a></h3>
+   </article>
+   {% endfor %}
+  </div>
+ </div>
+</section>
+
+<section class="section bg-ink on-dark" aria-labelledby="ret-h">
+ <div class="wrap split" style="align-items:start">
+  <div>
+   <span class="eyebrow">Free consultation</span>
+   <h2 id="ret-h" data-split>Retain a Houston personal injury attorney today.</h2>
+   {% for p in home.retain %}<p class="reveal">{{ p }}</p>{% endfor %}
+   <p class="reveal" style="font-size:.85rem;color:#8d939c">{{ site.cost_disclosure }}</p>
+   <p class="reveal" style="margin-top:28px"><a class="btn btn-primary" href="tel:{{ site.main_tel }}">Call {{ site.main_phone }}</a></p>
+  </div>
+  <div class="reveal">
+   <h3 style="color:#fff">Have questions about a case?</h3>
+   {{ contact_form(page, dark=True, idp='home') }}
+  </div>
+ </div>
+</section>
+{% endblock %}

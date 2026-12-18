@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "macros.html" import crumbs, img %}
+{% block content %}
+<section class="page-hero on-dark">
+ <div class="wrap">
+  {{ crumbs(page.crumbs) }}
+  <span class="eyebrow">Insights</span>
+  <h1>{{ page.h1 }}</h1>
+  <p class="lede">Plain-language guidance from our trial lawyers on insurance tactics, settlements, accidents, workplace and maritime injuries, and your rights.</p>
+ </div>
+</section>
+<section class="section-sm">
+ <div class="wrap">
+  <nav aria-label="Blog categories" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:40px">
+    <a class="btn {% if not current_cat %}btn-primary{% else %}btn-ghost{% endif %}" style="padding:.5em 1em;font-size:.85rem" href="/blog/">All</a>
+    {% for c in cats %}<a class="btn {% if current_cat == c.path %}btn-primary{% else %}btn-ghost{% endif %}" style="padding:.5em 1em;font-size:.85rem" href="{{ c.path }}">{{ c.name }}</a>{% endfor %}
+  </nav>
+  <h2 class="sr-only">Articles</h2>
+  <div class="grid g3" style="row-gap:44px">
+  {% for p in posts %}
+   <article class="post">
+     {% if p.image %}<a href="{{ p.path }}" tabindex="-1" aria-hidden="true" style="display:block;aspect-ratio:16/9;overflow:hidden;border-radius:4px;margin-bottom:16px;background:var(--stone)">{{ img(p.image, '') }}</a>{% endif %}
+     <time datetime="{{ p.date[:10] }}">{{ p.date_fmt }}</time>
+     <h3><a href="{{ p.path }}">{{ p.title }}</a></h3>
+     <p>{{ p.summary[:170] }}{% if p.summary|length > 170 %}…{% endif %}</p>
+   </article>
+  {% endfor %}
+  </div>
+  {% if page_count > 1 %}
+  <nav aria-label="Pagination" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:56px">
+   {% for n in range(1, page_count + 1) %}
+    <a class="btn {% if n == page_no %}btn-primary{% else %}btn-ghost{% endif %}" style="padding:.5em .95em" href="{% if n == 1 %}/blog/{% else %}/blog/page/{{ n }}/{% endif %}"{% if n == page_no %} aria-current="page"{% endif %}>{{ n }}</a>
+   {% endfor %}
+  </nav>
+  {% endif %}
+ </div>
+</section>
+{% endblock %}

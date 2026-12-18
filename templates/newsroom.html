@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "macros.html" import crumbs %}
+{% block content %}
+<section class="page-hero on-dark">
+ <div class="wrap">
+  {{ crumbs(page.crumbs) }}
+  <span class="eyebrow">News &amp; media</span>
+  <h1>{{ page.h1 }}</h1>
+  <p class="lede">Firm news, case updates and coverage of Roberts Markland LLP. For press inquiries, <a href="/contact-us/" style="color:#fff">contact us</a>.</p>
+ </div>
+</section>
+<section class="section">
+ <div class="wrap narrow" style="max-width:980px">
+  <h2>Press releases</h2>
+  {% for n in releases %}
+  <div class="result" style="grid-template-columns:180px 1fr">
+    <span style="color:var(--muted);font-size:.9rem">{{ n.date }}</span>
+    <div><h3 style="font-family:var(--serif);font-weight:400;font-size:1.3rem">{% if n.href %}<a href="{{ n.href }}" style="color:var(--ink)">{{ n.title }}</a>{% else %}{{ n.title }}{% endif %}</h3></div>
+  </div>
+  {% endfor %}
+ </div>
+</section>
+<section class="section bg-paper">
+ <div class="wrap">
+  <div class="section-head"><div><span class="eyebrow">Media coverage</span><h2>In the news</h2></div></div>
+  <div class="grid g3">
+   {% for m in media %}<a class="card" href="{{ m.href }}" target="_blank" rel="noopener"><span class="eyebrow" style="margin-bottom:.6rem">{{ m.outlet }}</span><h3 style="font-size:1.2rem">{{ m.title }}</h3><span class="more">Read the full story ↗</span></a>{% endfor %}
+  </div>
+ </div>
+</section>
+{% endblock %}

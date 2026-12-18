@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "macros.html" import consult_card, crumbs, img %}
+{% block content %}
+<section class="page-hero on-dark">
+ <div class="wrap">
+  {{ crumbs(page.crumbs) }}
+  {% if page.eyebrow %}<span class="eyebrow">{{ page.eyebrow }}</span>{% endif %}
+  <h1>{{ page.h1 }}</h1>
+  {% if page.lede %}<p class="lede">{{ page.lede }}</p>{% endif %}
+ </div>
+</section>
+<div class="wrap">
+ <div class="layout">
+  <article class="prose">
+   {% if page.hero_img %}{{ img(page.hero_img, page.hero_alt or '', eager=True) }}{% endif %}
+   {{ page.html | safe }}
+   {% if page.results_note %}<p class="disclaimer-note">Prior results do not guarantee a similar outcome. Each case is evaluated on its own facts.</p>{% endif %}
+  </article>
+  <aside class="aside" aria-label="Sidebar">
+   <div class="aside-sticky">
+    {{ consult_card(site) }}
+    {% if page.related %}
+    <nav class="related" aria-label="{{ page.related_title }}">
+      <h2>{{ page.related_title }}</h2>
+      <ul>{% for r in page.related %}<li><a href="{{ r.href }}"{% if r.href == page.path %} aria-current="page"{% endif %}>{{ r.label }}</a></li>{% endfor %}</ul>
+    </nav>
+    {% endif %}
+   </div>
+  </aside>
+ </div>
+</div>
+{% endblock %}

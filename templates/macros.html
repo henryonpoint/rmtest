@@ -1,0 +1,37 @@
+{% macro contact_form(page, dark=False, idp='f') %}
+<form class="form{% if dark %} on-dark{% endif %}" action="/api/contact" method="post" data-contact novalidate>
+  <input type="hidden" name="page" value="{{ page.path }}">
+  <div class="hp" aria-hidden="true"><label for="{{idp}}-web">Leave this empty</label><input id="{{idp}}-web" name="website" tabindex="-1" autocomplete="off"></div>
+  <div><label for="{{idp}}-name">Full name</label><input id="{{idp}}-name" name="name" autocomplete="name" required></div>
+  <div class="row">
+    <div><label for="{{idp}}-phone">Phone</label><input id="{{idp}}-phone" name="phone" type="tel" autocomplete="tel"></div>
+    <div><label for="{{idp}}-email">Email</label><input id="{{idp}}-email" name="email" type="email" autocomplete="email"></div>
+  </div>
+  <div><label for="{{idp}}-office">Nearest office</label>
+    <select id="{{idp}}-office" name="office"><option>Houston</option><option>Denver</option><option>Los Angeles</option><option>Not sure</option></select></div>
+  <div><label for="{{idp}}-msg">Briefly, what happened?</label><textarea id="{{idp}}-msg" name="message" maxlength="5000"></textarea></div>
+  <label class="check"><input type="checkbox" name="sms_consent" value="yes"> <span>I agree to receive text messages from Roberts Markland LLP about my inquiry at the number above. Message and data rates may apply. Message frequency varies. Reply STOP to opt out at any time. Consent is not required to request a consultation.</span></label>
+  <p class="fine">Submitting this form does not create an attorney-client relationship. Please do not include confidential information. See our <a href="/privacy-policy/">Privacy Policy</a>.</p>
+  <div><button class="btn btn-primary" type="submit">Request free consultation</button></div>
+  <p class="form-status" role="status" aria-live="polite" tabindex="-1"></p>
+</form>
+{% endmacro %}
+
+{% macro consult_card(site) %}
+<div class="consult">
+  <h2>Free consultation</h2>
+  <p style="margin:0">Call any time. Our phones are answered 24/7.</p>
+  <a class="tel" href="tel:{{ site.main_tel }}">{{ site.main_phone }}</a>
+  <p style="margin:0 0 18px">Or call or text <a href="tel:{{ site.text_tel }}" style="color:#fff">{{ site.text_phone }}</a></p>
+  <a class="btn btn-primary" href="/contact-us/">Request a consultation</a>
+  <small>No attorney's fee unless we recover for you. {{ site.cost_disclosure }}</small>
+</div>
+{% endmacro %}
+
+{% macro crumbs(items) %}
+<nav class="crumbs" aria-label="Breadcrumb"><ol>
+{% for c in items %}{% if loop.last %}<li><span aria-current="page">{{ c[0] }}</span></li>{% else %}<li><a href="{{ c[1] }}">{{ c[0] }}</a></li>{% endif %}{% endfor %}
+</ol></nav>
+{% endmacro %}
+
+{% macro img(src, alt, cls='', eager=False, sizes='') %}{% if src %}<img src="{{ src }}" alt="{{ alt }}"{% if cls %} class="{{cls}}"{% endif %} {% if eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">{% endif %}{% endmacro %}

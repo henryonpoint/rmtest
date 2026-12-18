@@ -1,0 +1,1003 @@
+{
+ "name": "Roberts Markland LLP",
+ "url": "https://robertsmarkland.com",
+ "og_image": "/media/DSC1589Crop-og-1200x630-1.webp",
+ "main_phone": "713-630-0900",
+ "main_tel": "+17136300900",
+ "text_phone": "713-843-7021",
+ "text_tel": "+17138437021",
+ "hours": "Monday to Friday, 8:30 am to 6:30 pm",
+ "hours_note": "Phones are answered 24/7",
+ "cost_disclosure": "Clients may still be responsible for court costs and case expenses, as explained in the written fee agreement.",
+ "responsible_attorney_line": "Attorney responsible for this website's content: Sean Roberts, Roberts Markland LLP, 2555 N MacGregor Way, Houston, Texas 77004 (principal office). Roberts Markland LLP also maintains offices at 44 Cook St, Suite 410, Denver, Colorado 80206 and 2020 Lincoln Ave, Pasadena, California 91103.",
+ "licensing_line": "Each attorney is licensed only in the jurisdictions listed on his or her profile; not every attorney is licensed in every state where the firm has an office. Unless a profile states otherwise, attorneys are not certified by the Texas Board of Legal Specialization.",
+ "head_extra": "",
+ "offices": [
+  {
+   "city": "Houston",
+   "street": "2555 N MacGregor Way",
+   "cityline": "Houston, TX 77004",
+   "locality": "Houston",
+   "region": "TX",
+   "zip": "77004",
+   "phone": "713-630-0900",
+   "tel": "+17136300900",
+   "page": "/houston-injury/",
+   "map": "https://www.google.com/maps/search/?api=1&query=2555+N+MacGregor+Way+Houston+TX+77004"
+  },
+  {
+   "city": "Denver",
+   "street": "44 Cook St, Suite 410",
+   "cityline": "Denver, CO 80206",
+   "locality": "Denver",
+   "region": "CO",
+   "zip": "80206",
+   "phone": "303-422-4878",
+   "tel": "+13034224878",
+   "page": "/denver-injury/",
+   "map": "https://www.google.com/maps/search/?api=1&query=44+Cook+St+Suite+410+Denver+CO+80206"
+  },
+  {
+   "city": "Los Angeles",
+   "street": "2020 Lincoln Ave",
+   "cityline": "Pasadena, CA 91103",
+   "locality": "Pasadena",
+   "region": "CA",
+   "zip": "91103",
+   "phone": "626-591-8911",
+   "tel": "+16265918911",
+   "page": "/los-angeles-injury/",
+   "map": "https://www.google.com/maps/search/?api=1&query=2020+Lincoln+Ave+Pasadena+CA+91103"
+  }
+ ],
+ "social": [
+  {
+   "label": "LinkedIn",
+   "href": "https://www.linkedin.com/company/roberts-markland-law-firm/"
+  },
+  {
+   "label": "Facebook",
+   "href": "https://www.facebook.com/robertsmarklandllp/"
+  },
+  {
+   "label": "Instagram",
+   "href": "https://www.instagram.com/robertsmarkland/"
+  },
+  {
+   "label": "X (Twitter)",
+   "href": "https://twitter.com/RobertsMarkland"
+  },
+  {
+   "label": "YouTube",
+   "href": "https://www.youtube.com/channel/UCJdNWx5DSdoEnT8YKBNvCeQ"
+  }
+ ],
+ "location_pages": {
+  "/houston-injury/": "Houston",
+  "/denver-injury/": "Denver",
+  "/los-angeles-injury/": "Los Angeles"
+ },
+ "nav": [
+  {
+   "label": "Our Attorneys",
+   "href": "/our-attorneys/",
+   "children": [
+    {
+     "label": "Sean Roberts",
+     "href": "/our-attorneys/sean-roberts/"
+    },
+    {
+     "label": "Clive Markland",
+     "href": "/our-attorneys/clive-markland/"
+    },
+    {
+     "label": "Vanessa Gilmore",
+     "href": "/meet-our-attorneys/vanessa-gilmore/"
+    },
+    {
+     "label": "Alejandra Muñoz",
+     "href": "/our-attorneys/alejandra-munoz/"
+    },
+    {
+     "label": "Johnny P. Papantonakis",
+     "href": "/our-attorneys/johnny-p-papantonakis/"
+    },
+    {
+     "label": "Nathan J. Mays",
+     "href": "/meet-our-attorneys/nathan-j-mays-esq/"
+    },
+    {
+     "label": "Sarah B. Landau",
+     "href": "/our-attorneys/sarah-b-landau/"
+    },
+    {
+     "label": "Demetria D. Frank",
+     "href": "/our-attorneys/demetria-d-frank/"
+    }
+   ]
+  },
+  {
+   "label": "Eaton Wildfire",
+   "href": "/eaton-wildfire-injury-lawyer/",
+   "children": [
+    {
+     "label": "Eaton Wildfire Injury Lawyers",
+     "href": "/eaton-wildfire-injury-lawyer/"
+    },
+    {
+     "label": "Healing & History Seminar",
+     "href": "/eaton-wildfire-injury-lawyer/healing-and-history-seminar/"
+    }
+   ]
+  },
+  {
+   "label": "Practice Areas",
+   "href": "/practice-areas/",
+   "wide": true,
+   "children": [
+    {
+     "group": "Transportation Accidents"
+    },
+    {
+     "label": "Aviation Accident",
+     "href": "/houston-aviation-accident-lawyer/",
+     "indent": true
+    },
+    {
+     "label": "Bicycle Accident",
+     "href": "/houston-bicycle-accident-lawyer/",
+     "indent": true
+    },
+    {
+     "label": "Bus Accident",
+     "href": "/houston-bus-accident-lawyer/",
+     "indent": true
+    },
+    {
+     "label": "Car Accident",
+     "href": "/houston-car-accident-lawyer/",
+     "indent": true
+    },
+    {
+     "label": "Motorcycle Accident",
+     "href": "/houston-motorcycle-accident-lawyer/",
+     "indent": true
+    },
+    {
+     "label": "Pedestrian Accident",
+     "href": "/houston-pedestrian-accident-lawyer/",
+     "indent": true
+    },
+    {
+     "label": "Railroad Accident",
+     "href": "/houston-railroad-accident-lawyer/",
+     "indent": true
+    },
+    {
+     "label": "Truck Accident",
+     "href": "/houston-truck-accident-lawyer/",
+     "indent": true
+    },
+    {
+     "label": "Uber/Lyft Cases",
+     "href": "/uber-lyft-accident-sexual-assault-lawyers",
+     "indent": true
+    },
+    {
+     "group": "Injury & Death"
+    },
+    {
+     "label": "Wrongful Death",
+     "href": "/houston-wrongful-death-lawyer/"
+    },
+    {
+     "label": "Workplace Injuries",
+     "href": "/houston-workplace-injuries-lawyer/"
+    },
+    {
+     "label": "Maritime Accident",
+     "href": "/houston-maritime-accident-lawyer/"
+    },
+    {
+     "label": "Oil Rig Explosions",
+     "href": "/houston-workers-compensation-lawyer/industrial-accident/oil-rig-explosions/"
+    },
+    {
+     "label": "Medical Malpractice",
+     "href": "/houston-medical-malpractice-lawyer/"
+    },
+    {
+     "group": "Product Liability"
+    },
+    {
+     "label": "Defective Products",
+     "href": "/houston-defective-products-lawyer/",
+     "indent": true
+    },
+    {
+     "label": "Airbags",
+     "href": "/houston-defective-products-lawyer/airbags/",
+     "indent": true
+    },
+    {
+     "label": "Medical Device",
+     "href": "/houston-defective-products-lawyer/medical/",
+     "indent": true
+    },
+    {
+     "group": "Premises Liability"
+    },
+    {
+     "label": "Slip and Fall",
+     "href": "/houston-slip-and-fall-lawyer/",
+     "indent": true
+    },
+    {
+     "label": "Dog Bite",
+     "href": "/houston-dog-bite-lawyer/",
+     "indent": true
+    },
+    {
+     "label": "Negligent Security",
+     "href": "/houston-premises-liability-lawyer/negligent-security/",
+     "indent": true
+    },
+    {
+     "label": "Mesothelioma",
+     "href": "/houston-mesothelioma-lawyer/",
+     "indent": true
+    },
+    {
+     "group": "All practice areas"
+    },
+    {
+     "label": "View all practice areas",
+     "href": "/practice-areas/"
+    }
+   ]
+  },
+  {
+   "label": "Resources",
+   "href": "/blog/",
+   "children": [
+    {
+     "label": "News & Media",
+     "href": "/newsroom/"
+    },
+    {
+     "label": "Testimonials",
+     "href": "/testimonials/"
+    },
+    {
+     "label": "Insights",
+     "href": "/blog/"
+    },
+    {
+     "label": "Videos",
+     "href": "/videos/"
+    },
+    {
+     "label": "Job Posting",
+     "href": "/job-posting-associate-attorney/"
+    }
+   ]
+  },
+  {
+   "label": "Results",
+   "href": "/results/",
+   "children": [
+    {
+     "label": "All Results",
+     "href": "/results/"
+    },
+    {
+     "label": "Fulton vs. United",
+     "href": "/fulton-vs-united/"
+    },
+    {
+     "label": "McCowan Family vs. Former U.S. Marshal",
+     "href": "/mccowan-family-vs-jones"
+    }
+   ]
+  },
+  {
+   "label": "Community",
+   "href": "/community/"
+  },
+  {
+   "label": "Contact Us",
+   "href": "/contact-us/",
+   "children": [
+    {
+     "label": "Contact Us",
+     "href": "/contact-us/"
+    },
+    {
+     "label": "Denver",
+     "href": "/denver-injury/"
+    },
+    {
+     "label": "Houston",
+     "href": "/houston-injury/"
+    },
+    {
+     "label": "Los Angeles",
+     "href": "/los-angeles-injury/"
+    }
+   ]
+  }
+ ],
+ "footer_practice": [
+  {
+   "label": "Car Accident",
+   "href": "/houston-car-accident-lawyer/"
+  },
+  {
+   "label": "Truck Accident",
+   "href": "/houston-truck-accident-lawyer/"
+  },
+  {
+   "label": "Wrongful Death",
+   "href": "/houston-wrongful-death-lawyer/"
+  },
+  {
+   "label": "Workplace Injuries",
+   "href": "/houston-workplace-injuries-lawyer/"
+  },
+  {
+   "label": "Maritime & Jones Act",
+   "href": "/houston-maritime-accident-lawyer/"
+  },
+  {
+   "label": "Product Liability",
+   "href": "/houston-defective-products-lawyer/"
+  },
+  {
+   "label": "Premises Liability",
+   "href": "/houston-premises-liability-lawyer/"
+  },
+  {
+   "label": "All practice areas",
+   "href": "/practice-areas/"
+  }
+ ],
+ "practice_groups": [
+  {
+   "title": "Houston Personal Injury",
+   "location": "Houston",
+   "location_page": "/houston-injury/",
+   "eyebrow": "Houston Personal Injury",
+   "hubs": [
+    "/houston-car-accident-lawyer/",
+    "/houston-truck-accident-lawyer/",
+    "/houston-motorcycle-accident-lawyer/",
+    "/houston-bus-accident-lawyer/",
+    "/houston-bicycle-accident-lawyer/",
+    "/houston-pedestrian-accident-lawyer/",
+    "/houston-aviation-accident-lawyer/",
+    "/houston-railroad-accident-lawyer/",
+    "/houston-boat-accident-lawyer/",
+    "/houston-maritime-accident-lawyer/",
+    "/houston-wrongful-death-lawyer/",
+    "/houston-catastrophic-injury-lawyer/",
+    "/houston-child-injury-lawyer/",
+    "/houston-workers-compensation-lawyer/",
+    "/houston-workplace-injuries-lawyer/",
+    "/houston-workplace-injury-lawyer/",
+    "/houston-construction-accident-lawyer/",
+    "/houston-defective-products-lawyer/",
+    "/houston-dangerous-drugs-lawyer/",
+    "/houston-medical-malpractice-lawyer/",
+    "/houston-nursing-home-abuse-lawyer/",
+    "/houston-premises-liability-lawyer/",
+    "/houston-slip-and-fall-lawyer/",
+    "/houston-dog-bite-lawyer/",
+    "/houston-mesothelioma-lawyer/",
+    "/houston-police-brutality-lawyer/"
+   ]
+  },
+  {
+   "title": "Houston Business & Commercial Litigation",
+   "location": "Houston",
+   "location_page": "/houston-injury/",
+   "eyebrow": "Business Litigation",
+   "hubs": [
+    "/houston-business-litigation-lawyer/",
+    "/houston-insurance-claim-lawyer/",
+    "/houston-patent-infringement-lawyer/"
+   ]
+  },
+  {
+   "title": "Denver Personal Injury",
+   "location": "Denver",
+   "location_page": "/denver-injury/",
+   "eyebrow": "Denver Personal Injury",
+   "hubs": [
+    "/denver-injury/car-accident-lawyer/",
+    "/denver-injury/truck-accident-lawyer/",
+    "/denver-injury/motorcycle-accident-lawyer/",
+    "/denver-injury/bus-accident-lawyer/",
+    "/denver-injury/bicycle-accident-lawyer/",
+    "/denver-injury/pedestrian-accident-lawyer/",
+    "/denver-injury/aviation-accident-lawyer/",
+    "/denver-injury/boat-accident-lawyer/",
+    "/denver-injury/wrongful-death-lawyer/",
+    "/denver-injury/catastrophic-injury-lawyer/",
+    "/denver-injury/child-injury-lawyer/",
+    "/denver-injury/birth-injury-lawyer/",
+    "/denver-injury/workers-compensation-lawyer/",
+    "/denver-injury/construction-accident-lawyer/",
+    "/denver-injury/industrial-plant-accident-lawyer/",
+    "/denver-injury/oil-drilling-accident-lawyer/",
+    "/denver-injury/product-liability-lawyer/",
+    "/denver-injury/defective-products-lawyer/",
+    "/denver-injury/dangerous-drugs-lawyer/",
+    "/denver-injury/medical-malpractice-lawyer/",
+    "/denver-injury/nursing-home-abuse-lawyer/",
+    "/denver-injury/premises-liability-lawyer/",
+    "/denver-injury/slip-and-fall-lawyer/",
+    "/denver-injury/dog-bite-lawyer/"
+   ]
+  },
+  {
+   "title": "Los Angeles Personal Injury",
+   "location": "Los Angeles",
+   "location_page": "/los-angeles-injury/",
+   "eyebrow": "Los Angeles Personal Injury",
+   "hubs": [
+    "/los-angeles-injury/car-accident-lawyer/",
+    "/los-angeles-injury/truck-accident-lawyer/",
+    "/los-angeles-injury/motorcycle-accident-lawyer/",
+    "/los-angeles-injury/bicycle-accident-lawyer/",
+    "/los-angeles-injury/wrongful-death-lawyer/",
+    "/los-angeles-injury/premises-liability-lawyer/",
+    "/los-angeles-injury/slip-and-fall-lawyer",
+    "/los-angeles-injury/workers-compensation-lawyer/",
+    "/los-angeles-injury/los-angeles-medical-malpractice-lawyer/"
+   ]
+  },
+  {
+   "title": "Featured Cases & Litigation",
+   "location": "",
+   "location_page": "",
+   "eyebrow": "Featured Litigation",
+   "hubs": [
+    "/eaton-wildfire-injury-lawyer/",
+    "/uber-lyft-accident-sexual-assault-lawyers",
+    "/astroworld-festival-lawsuit-lawyers/",
+    "/mccowan-family-vs-jones",
+    "/fulton-vs-united/"
+   ]
+  }
+ ],
+ "practice_intro": "For over 37 years the Texas and Houston Personal Injury Attorneys at Roberts Markland LLP have been helping families throughout the United States get the compensation they deserve. There are many types of conduct that may give rise to a personal injury claim or lawsuit. Some personal injury claims are based on negligent conduct, such as failing to clear the floor of a grocery store of a spilled liquid while other claims may be based on strict liability against the maker of a defective product. There are even personal injury actions that may be brought for intentional acts like violent crimes or road rage. We handle the full spectrum of personal injury actions, including but not limited to the following:",
+ "practice_featured": [
+  {
+   "label": "Car Accident",
+   "href": "/houston-car-accident-lawyer/"
+  },
+  {
+   "label": "Industrial Plant Accident",
+   "href": "/houston-workers-compensation-lawyer/industrial-accident/"
+  },
+  {
+   "label": "Uber/Lyft Cases",
+   "href": "/uber-lyft-accident-sexual-assault-lawyers"
+  },
+  {
+   "label": "Wrongful Death",
+   "href": "/houston-wrongful-death-lawyer/"
+  },
+  {
+   "label": "Bad Faith Insurance Claims",
+   "href": "/houston-insurance-claim-lawyer/"
+  },
+  {
+   "label": "Workplace Injuries",
+   "href": "/houston-workplace-injuries-lawyer/"
+  },
+  {
+   "label": "Slip And Fall",
+   "href": "/houston-slip-and-fall-lawyer/"
+  },
+  {
+   "label": "Jones Act / Maritime Law",
+   "href": "/houston-maritime-accident-lawyer/"
+  },
+  {
+   "label": "Business Litigation",
+   "href": "/houston-business-litigation-lawyer/"
+  },
+  {
+   "label": "Product Liability",
+   "href": "/houston-defective-products-lawyer/"
+  },
+  {
+   "label": "Civil Rights",
+   "href": "/houston-police-brutality-lawyer/"
+  },
+  {
+   "label": "Medical Malpractice",
+   "href": "/houston-medical-malpractice-lawyer/"
+  },
+  {
+   "label": "Personal Injury",
+   "href": "/practice-areas/personal-injury/"
+  }
+ ],
+ "home": {
+  "title": "Personal Injury Lawyer in Houston, TX | Roberts Markland LLP",
+  "desc": "Roberts Markland helps Houston clients with personal injury cases, delivering expert legal support & maximum compensation. Contact us for more information!",
+  "video": "BZOMd9CwUyE",
+  "hero_img": "/media/DSC1589Crop-scaled-1.webp",
+  "difference": [
+   "When you hire Roberts Markland to speak for you, you get the full weight of all the firm’s resources to tell your story accurately, so the wrongdoer’s insurance companies pay what they owe.",
+   "We are accountable to our clients. We carefully interview them to get a full understanding of the facts. We return phone calls and emails timely. And in order to provide the best information, we provide online, secured access to our client’s database of court and legal case files.",
+   "At Roberts Markland, you will never find out after you hire us that we referred your case to another law firm that is tasked with actually handling your case. We are not “client managers”: we stick with our clients from the beginning of the case to collection whether it settles or has to be tried to a jury and manually collected. Our staff is knowledgeable, helpful, and courteous. Let Us Speak For You if you want a personal injury law firm in Houston with experience delivering exceptional results efficiently to You."
+  ],
+  "highlighted": [
+   {
+    "amt": "$18M",
+    "kind": "Enventure v. Mohawk",
+    "text": "Trial resulting in an $18M judgment and permanent injunction against Defendant."
+   },
+   {
+    "amt": "$129M",
+    "kind": "Affinity Styles",
+    "text": "Nevada jury rules in favor of 5 plaintiffs who suffered severe liver injuries after drinking Real Water."
+   },
+   {
+    "amt": "$14M",
+    "kind": "Fatally Delayed Treatment",
+    "text": "Chicago jury awarded $14 million to the family of a teenager who passed away due to Advocate Health and Hospital Corporation's clinic failed to treat."
+   },
+   {
+    "amt": "$980M",
+    "kind": "Mitsubishi Pays in PA Crash Suit",
+    "text": "Philadelphia jury found Mitsubishi liable for nearly $980 million in damages in connection to a defective seatbelt that left the plaintiff a quadriplegic."
+   }
+  ],
+  "results": [
+   {
+    "amt": "$81M",
+    "text": "Verdict against former Deputy US Marshal.",
+    "href": "/mccowan-family-vs-jones"
+   },
+   {
+    "amt": "$60M",
+    "text": "Settlement in workplace electrical fire resulting in burns."
+   },
+   {
+    "amt": "$18M",
+    "text": "Trial resulting in an $18M judgment and permanent injunction against Defendant."
+   },
+   {
+    "amt": "$17M",
+    "text": "Trucking accident resulting in paraplegia."
+   },
+   {
+    "amt": "$13M",
+    "text": "Settlement in sex assault case against local and national youth organizations."
+   },
+   {
+    "amt": "$12M",
+    "text": "Settlement in real family estate dispute."
+   },
+   {
+    "amt": "$6M",
+    "text": "Settlement in fatal accident caused by a defective tire."
+   },
+   {
+    "amt": "$5M",
+    "text": "Settlement in boating accident resulting in permanent back injuries."
+   }
+  ],
+  "practice": [
+   {
+    "label": "Transportation Accidents",
+    "href": "/houston-car-accident-lawyer/",
+    "img": "/media/Transportation-Accidents-1.webp",
+    "text": "Auto accidents can leave you facing serious injuries, medical expenses, and unfair insurance settlements. Roberts Markland LLP helps accident victims understand their rights, handle insurance companies, and pursue the compensation they deserve. Our experienced attorneys provide dedicated legal support for car, rideshare, and vehicle accident claims throughout Houston."
+   },
+   {
+    "label": "Industrial Plant & Offshore Rig",
+    "href": "/houston-workers-compensation-lawyer/industrial-accident/oil-rig-explosions/",
+    "img": "/media/pexels-zukiman-moham-1-400x400-1.webp",
+    "text": "Oil rig explosions can cause devastating injuries, financial hardship, and life-changing consequences. Roberts Markland LLP helps oil and gas workers explore their legal options, investigate the causes of workplace accidents, and pursue the compensation they deserve. Our experienced attorneys handle workers’ compensation claims and personal injury cases involving oil rig explosions in Houston."
+   },
+   {
+    "label": "Wrongful Death",
+    "href": "/houston-wrongful-death-lawyer/",
+    "img": "/media/Compassionate-Wrongful-Death-Legal-Services-in-Houston-Roberts-Markland-LLP-400x400.png",
+    "text": "Losing a loved one due to someone else’s negligence can be devastating and overwhelming. Roberts Markland LLP helps families pursue wrongful death claims by investigating the circumstances, holding responsible parties accountable, and seeking compensation for medical expenses, lost financial support, and emotional suffering. Our compassionate attorneys provide dedicated legal guidance during this difficult time."
+   },
+   {
+    "label": "Bad Faith Insurance Claims",
+    "href": "/houston-insurance-claim-lawyer/",
+    "img": "/media/pexels-pixabay-48148-1-400x400-1.webp",
+    "text": "Insurance companies have a responsibility to handle claims fairly, but some policyholders face unfair delays, denials, and tactics designed to reduce payouts. Roberts Markland LLP helps clients pursue bad faith insurance claims by holding insurers accountable, investigating misconduct, and seeking compensation for financial losses and emotional harm caused by unfair practices."
+   },
+   {
+    "label": "Workplace Injuries",
+    "href": "/houston-workplace-injuries-lawyer/",
+    "img": "/media/zoi-palla-KDNNCpuig1k-unsplash-1-400x400-1.webp",
+    "text": "Workplace injuries can create serious physical, financial, and emotional challenges for employees and their families. Roberts Markland LLP helps injured workers understand their legal options, including workers’ compensation claims and personal injury cases. Our experienced attorneys fight to protect your rights and pursue the compensation you may be entitled to for medical expenses, lost wages, and other damages."
+   },
+   {
+    "label": "Premises Liability",
+    "href": "/houston-premises-liability-lawyer/",
+    "img": "/media/justin-lim-Fpcy-AdFhUg-unsplash-min-400x400-1.webp",
+    "text": "Slip and fall accidents can result in serious injuries, medical expenses, and lasting impacts on your quality of life. Roberts Markland LLP helps victims understand their rights, investigate negligent property conditions, and pursue compensation from responsible parties. Our experienced attorneys provide guidance through premises liability claims involving unsafe properties, hazardous conditions, and insurance disputes."
+   },
+   {
+    "label": "Jones Act / Maritime Law",
+    "href": "/houston-maritime-accident-lawyer/",
+    "text": "Maritime and offshore injuries can involve complex laws and unique challenges for injured workers. Roberts Markland LLP helps seamen and maritime workers understand their rights under the Jones Act and other maritime laws. Our experienced attorneys pursue compensation for medical expenses, lost wages, pain and suffering, and other damages caused by offshore accidents and unsafe working conditions."
+   },
+   {
+    "label": "Product Liability",
+    "href": "/houston-defective-products-lawyer/",
+    "text": "Defective products can cause serious injuries and life-changing consequences when manufacturers fail to ensure safety. Roberts Markland LLP helps victims of defective products pursue product liability claims by investigating design defects, manufacturing errors, and failures to warn. Our experienced attorneys work to hold manufacturers accountable and seek compensation for injuries, medical expenses, and other damages."
+   },
+   {
+    "label": "Medical Negligence",
+    "href": "/houston-defective-products-lawyer/medical/",
+    "text": "Defective medical devices can cause serious injuries, additional health complications, and life-changing consequences for patients and their families. Roberts Markland LLP helps victims pursue claims involving faulty medical equipment by investigating product defects, holding manufacturers accountable, and seeking compensation for medical expenses, lost wages, pain and suffering, and other damages. Our experienced attorneys provide dedicated legal guidance for defective medical device cases in Houston."
+   },
+   {
+    "label": "Personal Injury",
+    "href": "/practice-areas/personal-injury/",
+    "text": "If you have been injured due to someone else’s negligence, Roberts Markland LLP provides experienced legal representation to help protect your rights and pursue the compensation you deserve. Our Houston personal injury attorneys handle a wide range of cases, including accidents, workplace injuries, product liability, and insurance disputes. With over 125 years of combined litigation experience, our team is committed to guiding clients through every step of the legal process."
+   }
+  ],
+  "search_copy": [
+   "Have you been searching the web for “attorney near me”? If you’re looking for a Houston personal injury lawyer that will fight in your corner and get you the justice you deserve, you are in the right place.",
+   "Whether it is a sneaky insurance company or a greedy corporation not giving you the money they owe you, we are here to help you recover the compensation you are entitled to!",
+   "When you are looking for a top personal injury attorney in Houston, it is time to call Roberts Markland LLP today! Let us take charge of your case and help you get justice."
+  ],
+  "retain": [
+   "At Roberts Markland LLP, our firm’s lawyers have more than 125 years of collective hard-core litigation experience in representing our clients. Whether they are an individual, a family, or a business, we are here for them.",
+   "We run a “no win, no fee” legal representation, so you won’t have to expect any hidden bills from us. We will be happy to explain how this works when you schedule a free consultation with our legal team. To get started on your case, call a Houston personal injury lawyer at our firm now."
+  ]
+ },
+ "testimonials": [
+  {
+   "name": "Marissa Russell",
+   "text": "Great law firm!!! Very professional, answered every call and message. Walked me step by step through the whole process. Daisy was very very firm with negotiating and keeping me updated through the entire case!! Only law firm I can say actually calls back & completes things when they say they would. Highly recommend it. Felt like family. Daisy is the BEST!!!!"
+  },
+  {
+   "name": "Kathy Campos",
+   "text": "She went above and beyond my expectations for my case. Alejandra worked very diligently and professionally to get results that exceeded my expectations. She was extremely responsive and easy to communicate with throughout the entire process. I would highly recommend Alejandra at the Roberts Markland firm to anyone with legal needs. Great law firm!"
+  }
+ ],
+ "testimonial_videos": [
+  {
+   "id": "YWpqEW6QVwg",
+   "title": "Client testimonial"
+  },
+  {
+   "id": "EfG9ERgNB4k",
+   "title": "Client testimonial"
+  },
+  {
+   "id": "81DH_CE_l_U",
+   "title": "Client testimonial"
+  },
+  {
+   "id": "Y9TI1hOX5Kw",
+   "title": "Client testimonial"
+  },
+  {
+   "id": "3IPo_1sYnUk",
+   "title": "Client testimonial"
+  }
+ ],
+ "attorneys": [
+  {
+   "name": "Sean Roberts",
+   "role": "Founding Partner",
+   "path": "/our-attorneys/sean-roberts/",
+   "capture": "our-attorneys__sean-roberts.md",
+   "photo": "/media/sean-roberts-portrait.jpg",
+   "tag": "Board-certified personal injury trial lawyer"
+  },
+  {
+   "name": "Clive Markland",
+   "role": "Attorney",
+   "path": "/our-attorneys/clive-markland/",
+   "capture": "our-attorneys__clive-markland.md",
+   "photo": "/media/clive-headshot-scaled.jpg",
+   "tag": "Trial attorney, complex litigation"
+  },
+  {
+   "name": "Vanessa Gilmore",
+   "role": "Attorney",
+   "path": "/meet-our-attorneys/vanessa-gilmore/",
+   "capture": "meet-our-attorneys__vanessa-gilmore.md",
+   "photo": "/media/Vanessa-Gilmore-Houston-Trial-Lawyer-Roberts-Markland-LLP.webp",
+   "tag": "U.S. District Judge (Ret.), mediator"
+  },
+  {
+   "name": "Alejandra Muñoz",
+   "role": "Attorney",
+   "path": "/our-attorneys/alejandra-munoz/",
+   "capture": "our-attorneys__alejandra-munoz.md",
+   "photo": "/media/Alejandra-Munoz-Car-Accident-Lawyer-Houston-Roberts-Markland-LLP-1-scaled.webp",
+   "tag": "Personal injury attorney"
+  },
+  {
+   "name": "Johnny P. Papantonakis",
+   "role": "Attorney",
+   "path": "/our-attorneys/johnny-p-papantonakis/",
+   "capture": "our-attorneys__johnny-p-papantonakis.md",
+   "photo": "/media/Johnny-P.-Papantonakis-Business-Litigation-Lawyer-Roberts-Markland-LLP-1-scaled.webp",
+   "tag": "Trial attorney"
+  },
+  {
+   "name": "Nathan J. Mays",
+   "role": "Attorney",
+   "path": "/meet-our-attorneys/nathan-j-mays-esq/",
+   "capture": "meet-our-attorneys__nathan-j-mays-esq.md",
+   "photo": "/media/Nathan-J.-Mays-Meet-our-Attorneys-Roberts-Markland-Law-Firm-1.jpg",
+   "tag": "Former Harris County prosecutor"
+  },
+  {
+   "name": "Sarah B. Landau",
+   "role": "Attorney",
+   "path": "/our-attorneys/sarah-b-landau/",
+   "capture": "our-attorneys__sarah-b-landau.md",
+   "photo": "/media/Sarah-B.-Landau-Experienced-Houston-Personal-Injury-Trial-Lawyer-Roberts-Markland-LLP-1-scaled.webp",
+   "tag": "Former appellate judge"
+  },
+  {
+   "name": "Demetria D. Frank",
+   "role": "Of Counsel",
+   "path": "/our-attorneys/demetria-d-frank/",
+   "capture": "our-attorneys__demetria-d-frank.md",
+   "photo": "/media/Demetria-D.-Frank-Houston-Civil-Rights-Attorney-Roberts-Markland-LLP.webp",
+   "tag": "Civil rights and litigation"
+  }
+ ],
+ "results": [
+  {
+   "amt": "$81 Million",
+   "title": "McCowan v. Former U.S. Marshal",
+   "text": "$81M verdict in wrongful death lawsuit against former Deputy U.S. Marshal Johnathan Paul Jones who collided head-on with 23-year old McCowan, while driving intoxicated down the wrong way of the highway.",
+   "href": "/mccowan-family-vs-jones"
+  },
+  {
+   "amt": "$60 Million",
+   "text": "$60M awarded for a burn victim from a workplace explosion."
+  },
+  {
+   "amt": "$60 Million",
+   "text": "$60 million settlement in workplace electrical fire resulting in burns."
+  },
+  {
+   "amt": "$20 Million",
+   "text": "$20M awarded for inadequate security."
+  },
+  {
+   "amt": "$18 Million",
+   "title": "Enventure v. Mohawk",
+   "text": "Trial resulting in an $18M judgment and permanent injunction against Defendant."
+  },
+  {
+   "amt": "$17 Million",
+   "text": "$17M trucking accident resulting in paraplegia."
+  },
+  {
+   "amt": "$13 Million",
+   "text": "$13 million settlement in sex assault case against local and national youth organizations."
+  },
+  {
+   "amt": "$12 Million",
+   "text": "$12M settlement in real family estate dispute."
+  },
+  {
+   "amt": "$8 Million",
+   "text": "$8M awarded in sex assault involving youth serving organization."
+  },
+  {
+   "amt": "$6 Million",
+   "text": "$6 million settlement in fatal accident caused by a defective tire."
+  },
+  {
+   "amt": "$5 Million",
+   "text": "$5M settlement in boating accident resulting in permanent back injuries."
+  },
+  {
+   "amt": "$4.5 Million",
+   "text": "$4.5M settlement in workplace forklift accident resulting in death."
+  },
+  {
+   "amt": "$4 Million",
+   "title": "Fulton v. United",
+   "text": "$4,000,000 judgment against United Airlines for dropping and injuring a handicapped passenger.",
+   "href": "/fulton-vs-united/"
+  },
+  {
+   "amt": "$4 Million",
+   "text": "$4M judgment during trial in real estate dispute between churches."
+  },
+  {
+   "amt": "$3.1 Million",
+   "text": "$3.1M settlement in business partnership divorce over medical practice."
+  },
+  {
+   "amt": "$3 Million",
+   "text": "$3M awarded for injury due to an apartment fire."
+  },
+  {
+   "amt": "$3 Million",
+   "text": "$3M settlement in refinery accident."
+  },
+  {
+   "amt": "$2.7 Million",
+   "text": "$2.7M settlement in partner expulsion from medical practice."
+  },
+  {
+   "amt": "$2.5 Million",
+   "text": "$2.5M drunk driver automobile accident."
+  },
+  {
+   "amt": "$2.5 Million",
+   "text": "$2.5M workplace accident involving crane failure resulting in head injury."
+  },
+  {
+   "amt": "$2 Million",
+   "text": "$2M judgment in construction accident resulting in workers death."
+  },
+  {
+   "amt": "$2 Million",
+   "text": "$2M oilfield equipment failure resulting in back injuries."
+  },
+  {
+   "amt": "$1.9 Million",
+   "text": "$1.9M offshore rig injury resulting in leg and foot injuries."
+  },
+  {
+   "amt": "$1.8 Million",
+   "text": "$1.8M biking accident resulting in broken teeth and back and neck injuries."
+  },
+  {
+   "amt": "$1 Million",
+   "text": "$1M pedestrian car accident resulting in head injuries."
+  },
+  {
+   "amt": "$500,000",
+   "text": "$500,000 medical negligence judgment against doctor for superficial burns during laser hair removal."
+  },
+  {
+   "amt": "$450,000",
+   "title": "Holmes v. Santana Funeral Directors",
+   "text": "$450,000 verdict against the funeral home for rear-end accident causing soft-tissue back injury."
+  },
+  {
+   "amt": "$220,000",
+   "text": "$220,000 judgment for rear-end collision resulting in whiplash."
+  }
+ ],
+ "results_media": [
+  {
+   "outlet": "KSAT 12",
+   "title": "Jury awards $81 million to family of woman killed by deputy U.S. Marshal in drunken driving crash",
+   "href": "https://www.ksat.com/news/local/2024/04/29/jury-awards-81-to-family-of-woman-killed-by-deputy-us-marshal-in-drunken-driving-crash/"
+  },
+  {
+   "outlet": "FOX 26 Houston",
+   "title": "Passenger wins $3.8 million lawsuit against United Airlines",
+   "href": "https://www.fox26houston.com/news/passenger-wins-3-8-million-lawsuit-against-united-airlines"
+  },
+  {
+   "outlet": "ABC13",
+   "title": "Wheelchair-bound woman wins lawsuit over United Airlines after injury",
+   "href": "https://abc13.com/5117451/"
+  }
+ ],
+ "press_releases": [
+  {
+   "title": "Sean Roberts Discusses Gentrification and Community Equity in Defender Network Feature",
+   "date": "June 2, 2025"
+  },
+  {
+   "title": "Roberts Markland LLP Expands with Third Office in Houston’s Riverside Terrace",
+   "date": "May 1, 2025"
+  },
+  {
+   "title": "$81 Million Wrongful Death Verdict in Bexar County",
+   "date": "May 2, 2024"
+  },
+  {
+   "title": "Roberts Markland LLP Welcomes Former United States District Judge Vanessa D. Gilmore to their Growing Team",
+   "date": "February 12, 2024"
+  },
+  {
+   "title": "Employee of Family Dollar Convicted of Murder: Victim’s family seeks $122 Million dollars in damages from the retailer.",
+   "date": "January 31, 2024"
+  },
+  {
+   "title": "Roberts Markland LLP To Support “Southern Glory” Gallery Exhibition With IYO Collective, The MAG & BET+ During Black History Month",
+   "date": "February 7, 2023"
+  },
+  {
+   "title": "$100 Million Lawsuit Against Boys & Girls Clubs",
+   "date": "December 7, 2022"
+  }
+ ],
+ "media_coverage": [
+  {
+   "outlet": "Houston Business Journal",
+   "title": "A Neighborhood Reborn: Sean Roberts' $20M plan to transform Riverside Terrace",
+   "href": "https://www.bizjournals.com/houston/news/2026/06/26/riverside-terrace-sean-roberts-redevelopment.html"
+  },
+  {
+   "outlet": "Houston Style Magazine",
+   "title": "Roberts Markland + Texas Southern University launch Juneteenth Remuneration Study with $100,000 gift",
+   "href": "https://stylemagazine.com/news/2025/jun/17/roberts-markland-llp-and-texas-southern-university-unite-to-launch-juneteenth-remuneration-study-with-100000-gift/"
+  },
+  {
+   "outlet": "Defender Network",
+   "title": "Roberts Markland seeks to preserve, revitalize Riverside Terrace",
+   "href": "https://defendernetwork.com/community/sean-roberts-gentrification-perspective/"
+  },
+  {
+   "outlet": "KSAT 12",
+   "title": "Jury awards $81 million to family of woman killed by deputy U.S. Marshal in drunken driving crash",
+   "href": "https://www.ksat.com/news/local/2024/04/29/jury-awards-81-to-family-of-woman-killed-by-deputy-us-marshal-in-drunken-driving-crash/"
+  },
+  {
+   "outlet": "KPRC 2",
+   "title": "Turkey Leg Hut declares bankruptcy amid legal dispute",
+   "href": "https://www.click2houston.com/news/local/2024/03/26/houstons-turkey-leg-hut-declares-bankruptcy//"
+  },
+  {
+   "outlet": "Chron",
+   "title": "Turkey Leg Hut ordered to pay over $900K in lawsuit settlement",
+   "href": "https://www.chron.com/food/article/houston-turkey-leg-hut-lawsuit-18889904.php"
+  },
+  {
+   "outlet": "Defender Network",
+   "title": "Former federal judge Vanessa Gilmore joins Black-owned law firm",
+   "href": "https://defendernetwork.com/news/local-state/judge-vannessa-gilmore-retirement/"
+  },
+  {
+   "outlet": "Houston Style Magazine",
+   "title": "The Modern Art Gallery and IYO Visuals Present Southern Glory",
+   "href": "https://stylemagazine.com/news/2023/feb/01/modern-art-gallery-and-iyo-visuals-present-souther/"
+  },
+  {
+   "outlet": "Houston Public Media / NPR",
+   "title": "Astroworld left behind trauma and grief for attendees and beyond",
+   "href": "https://www.houstonpublicmedia.org/articles/shows/town-square/2021/11/10/413146/astroworld-left-behind-trauma-and-grief-for-attendees-and-beyond/"
+  },
+  {
+   "outlet": "ABC13 Investigates",
+   "title": "HPD, city still seeking to keep videos secret despite mayor's pledge",
+   "href": "https://abc13.com/post/houston-body-camera-release-video-worn-police-policy-on/10703084/"
+  },
+  {
+   "outlet": "ABC13",
+   "title": "Nicolas Chavez family sues HPD / City of Houston for $100 million",
+   "href": "https://abc13.com/post/nicolas-chavez-family-suing-hpd-houston-police-department-lawsuit-deadly-officer-shooting/10423688/"
+  },
+  {
+   "outlet": "FOX 26 Houston",
+   "title": "Passenger wins $3.8 million lawsuit against United Airlines",
+   "href": "https://www.fox26houston.com/news/passenger-wins-3-8-million-lawsuit-against-united-airlines"
+  },
+  {
+   "outlet": "ABC13",
+   "title": "Wheelchair-bound woman wins lawsuit over United Airlines after injury",
+   "href": "https://abc13.com/5117451/"
+  }
+ ],
+ "page_overrides": {},
+ "analytics": {
+  "ga4_id": "",
+  "ads_id": "",
+  "ads_call_label": "",
+  "ads_form_label": "",
+  "note": "Fill in GA4 (G-XXXX) and Google Ads (AW-XXXX) IDs plus conversion labels to turn on tracking."
+ }
+}

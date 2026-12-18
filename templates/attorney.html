@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from "macros.html" import crumbs, img, consult_card %}
+{% block content %}
+<section class="page-hero on-dark" style="padding-bottom:40px">
+ <div class="wrap">
+  {{ crumbs(page.crumbs) }}
+  <div class="profile-head">
+    <div class="photo">{% if a.photo %}{{ img(a.photo, 'Portrait of ' ~ a.name, eager=True) }}{% endif %}</div>
+    <div>
+      <span class="role">{{ a.role }}</span>
+      <h1 style="margin-top:.3em">{{ a.name }}</h1>
+      {% if page.quote %}<p class="lede" style="font-family:var(--serif);font-style:italic;font-size:1.3rem;color:#e6e9ed">“{{ page.quote }}”</p>{% elif a.tag %}<p class="lede">{{ a.tag }}</p>{% endif %}
+    </div>
+  </div>
+ </div>
+</section>
+<div class="wrap">
+ <div class="layout profile-body">
+  <article class="prose">{{ page.html | safe }}</article>
+  <aside class="aside" aria-label="Sidebar">
+   <div class="aside-sticky">
+    {{ consult_card(site) }}
+    <nav class="related" aria-label="Our attorneys"><h2>Our attorneys</h2><ul>{% for o in others %}<li><a href="{{ o.path }}">{{ o.name }}</a></li>{% endfor %}</ul></nav>
+   </div>
+  </aside>
+ </div>
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "macros.html" import crumbs, contact_form %}
+{% block content %}
+<section class="page-hero on-dark">
+ <div class="wrap">
+  {{ crumbs(page.crumbs) }}
+  <span class="eyebrow">Free, confidential consultation</span>
+  <h1>Have questions about a case?</h1>
+  <p class="lede">Call us any time; our phones are answered 24/7. Or send a few details below and a member of our team will contact you.</p>
+ </div>
+</section>
+<section class="section">
+ <div class="wrap split" style="align-items:start">
+  <div>
+   <h2>Send us a message</h2>
+   {{ contact_form(page, idp='contact') }}
+  </div>
+  <div>
+   <h2>Our offices</h2>
+   <div class="grid" style="gap:16px">
+   {% for o in site.offices %}
+    <div class="office">
+      <h3><a href="{{ o.page }}" style="color:var(--ink);text-decoration:none">{{ o.city }}</a></h3>
+      <address>{{ o.street }}<br>{{ o.cityline }}</address>
+      <a class="tel" href="tel:{{ o.tel }}">{{ o.phone }}</a>
+      <p style="margin:10px 0 0;font-size:.9rem"><a href="{{ o.map }}" target="_blank" rel="noopener">Get directions ↗</a></p>
+    </div>
+   {% endfor %}
+   </div>
+   <div class="office" style="margin-top:16px;background:var(--paper)">
+     <h3>Call or text</h3><a class="tel" href="tel:{{ site.text_tel }}">{{ site.text_phone }}</a>
+     <p style="margin:12px 0 0;color:var(--muted)">{{ site.hours }}. {{ site.hours_note }}.</p>
+   </div>
+  </div>
+ </div>
+</section>
+{% endblock %}

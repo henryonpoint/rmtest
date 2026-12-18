@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "macros.html" import crumbs, img, consult_card %}
+{% block content %}
+<section class="page-hero on-dark">
+ <div class="wrap">
+  {{ crumbs(page.crumbs) }}
+  <span class="eyebrow">{% for c in post.cats if c.slug not in ('uncategorized','blog') %}{% if loop.first %}{{ c.name }}{% endif %}{% else %}Insights{% endfor %}</span>
+  <h1 style="max-width:24em;font-size:clamp(2rem,3.8vw,3rem)">{{ page.h1 }}</h1>
+  <p class="lede"><time datetime="{{ post.date[:10] }}">{{ post.date_fmt }}</time> · Roberts Markland LLP</p>
+ </div>
+</section>
+<div class="wrap">
+ <div class="layout">
+  <article class="prose">
+   {% if post.image %}{{ img(post.image, post.image_alt or '', eager=True) }}{% endif %}
+   {{ page.html | safe }}
+   <p class="disclaimer-note">This article is for general information only and is not legal advice. Reading it does not create an attorney-client relationship. For advice about your situation, <a href="/contact-us/">contact us</a> for a free consultation.</p>
+  </article>
+  <aside class="aside" aria-label="Sidebar">
+   <div class="aside-sticky">
+    {{ consult_card(site) }}
+    <nav class="related" aria-label="Related articles"><h2>Related articles</h2><ul>{% for r in related %}<li><a href="{{ r.path }}">{{ r.title }}</a></li>{% endfor %}</ul></nav>
+   </div>
+  </aside>
+ </div>
+</div>
+{% endblock %}
