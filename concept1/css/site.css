@@ -168,8 +168,25 @@ p{margin:0 0 1.1em}
   .hero-chip .hc-item strong{font-size:1.6rem}.hero-chip .hc-item em{font-size:.78rem}
   .hero-media figcaption{right:max(var(--gut),calc((100vw - var(--wrap))/2));bottom:24px}
 }
+@media (min-width:1101px){
+  .hero--wide .hero-grid{display:flex;flex-direction:column;min-height:0}
+  .hero--wide .hero-media{order:-1;position:relative;inset:auto;height:clamp(460px,47vw,780px)}
+  .hero--wide .hero-media img{object-position:50% 16%}
+  .hero--wide .hero-media::before{display:none}
+  .hero--wide .hero-media::after{height:48%;background:linear-gradient(0deg,var(--ink) 0%,rgba(15,19,24,.7) 40%,rgba(15,19,24,0) 100%)}
+  .hero--wide .hero-copy{max-width:none;min-height:0;margin-top:-170px;padding:0 max(var(--gut),calc((100vw - var(--wrap))/2)) 76px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-areas:"eb h1" "sl lede" "sl act";column-gap:72px;align-items:end}
+  .hero--wide .hero-copy::before{inset:-30% 0 0 0}
+  .hero--wide .hero-copy>.eyebrow{grid-area:eb;align-self:end}
+  .hero--wide .slogan{grid-area:sl;align-self:start;width:min(100%,640px);margin:0 0 0 -12px}
+  .hero--wide .hero-h1{grid-area:h1;align-self:end}
+  .hero--wide .lede{grid-area:lede;margin-bottom:1.6em}
+  .hero--wide .hero-actions{grid-area:act;align-self:start}
+  .hero--wide .hero-chip{top:24px;bottom:auto;right:24px;width:230px}
+  .hero--wide .hero-media figcaption{display:none}
+  .hero--wide .slogan,.hero--wide .lede{max-width:none}
+}
 @media (min-width:1101px) and (max-width:1340px){
-  .hero .slogan{width:min(100%,500px)}
+  .hero:not(.hero--wide) .slogan{width:min(100%,500px)}
   .hero .lede{max-width:27em}
 }
 .slogan{width:min(100%,620px);margin:4px 0 30px -12px}
