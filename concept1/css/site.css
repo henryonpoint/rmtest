@@ -171,7 +171,7 @@ p{margin:0 0 1.1em}
 @media (min-width:1101px){
   .hero--wide .hero-grid{display:flex;flex-direction:column;min-height:0}
   .hero--wide .hero-media{order:-1;position:relative;inset:auto;height:clamp(460px,47vw,780px)}
-  .hero--wide .hero-media img{object-position:50% 16%}
+  .hero--wide .hero-media img{object-position:50% 0%}
   .hero--wide .hero-media::before{display:none}
   .hero--wide .hero-media::after{height:48%;background:linear-gradient(0deg,var(--ink) 0%,rgba(15,19,24,.7) 40%,rgba(15,19,24,0) 100%)}
   .hero--wide .hero-copy{max-width:none;min-height:0;margin-top:-170px;padding:0 max(var(--gut),calc((100vw - var(--wrap))/2)) 76px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-areas:"eb h1" "sl lede" "sl act";column-gap:72px;align-items:end}
@@ -505,10 +505,8 @@ a.card:hover{border-color:var(--ink);transform:translateY(-4px);box-shadow:var(-
 .motion .reveal.in{opacity:1;transform:none}
 .motion .hero-in{opacity:0;animation:rise 1s var(--ease) forwards}
 .motion .hero .eyebrow{animation-delay:.1s}.motion .hero-h1{animation-delay:1.1s}.motion .hero .lede{animation-delay:1.25s}.motion .hero-actions{animation-delay:1.4s}
-.motion .hero-media img{animation:settle 1.6s var(--ease) both}
-.motion .hero-photo{animation:drift 22s ease-in-out 1.6s infinite alternate;will-change:transform}
-.motion .hero-par{transform:translate3d(var(--px,0),var(--py,0),0);will-change:transform}
-.motion .hero-sheen::before{animation:sheen 9s ease-in-out 2.4s infinite}
+.motion .hero-media img{animation:fadein 1s ease both}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
 .motion .hero-copy::before{animation:breathe 7s ease-in-out infinite}
 .motion .hero-chip{opacity:0;animation:chipin .9s var(--ease) 1.8s forwards}
 .motion .sl-w{clip-path:inset(-10% 100% -10% 0);animation:wipe 1.6s .35s cubic-bezier(.5,0,.3,1) forwards}

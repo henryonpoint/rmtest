@@ -136,21 +136,8 @@
       items[i].classList.remove('off'); items[i].classList.add('on');
       setTimeout(function () { cur.classList.remove('off'); }, 700);
     }, 4200);
-    var par = $('.hero-par', hero);
-    if (reduce || !par || !matchMedia('(pointer:fine)').matches) return;
-    var tx = 0, ty = 0, x = 0, y = 0, raf = 0;
-    function tick() {
-      x += (tx - x) * 0.08; y += (ty - y) * 0.08;
-      par.style.setProperty('--px', x.toFixed(2) + 'px'); par.style.setProperty('--py', y.toFixed(2) + 'px');
-      raf = (Math.abs(tx - x) > .05 || Math.abs(ty - y) > .05) ? requestAnimationFrame(tick) : 0;
-    }
-    hero.addEventListener('pointermove', function (e) {
-      var r = hero.getBoundingClientRect();
-      tx = -((e.clientX - r.left) / r.width - .5) * 18; ty = -((e.clientY - r.top) / r.height - .5) * 12;
-      if (!raf) raf = requestAnimationFrame(tick);
-    });
-    hero.addEventListener('pointerleave', function () { tx = ty = 0; if (!raf) raf = requestAnimationFrame(tick); });
   }
+
   function motionPage() {
     if (reduce || !('IntersectionObserver' in window)) { doc.classList.remove('motion'); return; }
     // headings and cards marked for animation get the reveal class
