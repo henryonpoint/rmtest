@@ -284,7 +284,12 @@ a.card:hover{border-color:var(--ink);transform:translateY(-4px);box-shadow:var(-
 .bg-ink .attorney h3{color:#fff}.bg-ink .attorney span{color:var(--muted-on-dark)}
 .team-row{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--gut) 26px max(var(--gut),calc((100vw - var(--wrap))/2));scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent;cursor:grab}
 .team-row.drag{cursor:grabbing;scroll-snap-type:none}
+
 .team-row .attorney{flex:0 0 clamp(220px,22vw,290px);scroll-snap-align:start}
+.team-row .attorney.lead{flex-basis:clamp(270px,28vw,370px)}
+.lead-row{display:grid;grid-template-columns:repeat(2,minmax(0,380px));gap:28px;margin-bottom:56px}
+.attorney.lead h3{font-size:1.6rem}
+@media (max-width:640px){.lead-row{grid-template-columns:1fr 1fr;gap:16px}}
 .team-row .photo img{filter:grayscale(1) contrast(1.05)}
 .team-row .attorney:hover .photo img{filter:none}
 .post{border-top:1px solid var(--line);padding-top:22px}
