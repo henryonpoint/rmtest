@@ -1,4 +1,4 @@
-/* Roberts Markland LLP · interactions and motion (GSAP + ScrollTrigger + SplitText + Lenis, three.js hero loaded lazily) */
+/* Roberts Markland LLP · interactions and lightweight CSS-driven motion */
 (function () {
   var doc = document.documentElement;
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -38,7 +38,8 @@
     var bar = $('.progress');
     if (bar) { var h = document.body.scrollHeight - innerHeight; bar.style.transform = 'scaleX(' + Math.min(1, y / Math.max(1, h)) + ')'; }
   }
-  addEventListener('scroll', function () { onScroll(scrollY); }, { passive: true });
+  var ticking = false;
+  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { onScroll(scrollY); ticking = false; }); } }, { passive: true });
   onScroll(scrollY);
 
   function pageInit() {
@@ -122,105 +123,62 @@
   });
   }
 
-  /* ---------- Motion ---------- */
-  function startMotion() {
-    var g = window.gsap;
-    if (!g || reduce) { doc.classList.remove('motion'); return; }
-    g.registerPlugin(window.ScrollTrigger);
-    if (window.SplitText) g.registerPlugin(window.SplitText);
-    var ST = window.ScrollTrigger;
-
-    window.__rmMotionPage = function () {
-    /* Split headings into lines that rise into place */
-    function splitIn(el, delay) {
-      if (!window.SplitText) { g.from(el, { y: 30, opacity: 0, duration: 1, ease: 'power3.out', delay: delay || 0, scrollTrigger: { trigger: el, start: 'top 88%' } }); return; }
-      var sp = new SplitText(el, { type: 'lines', mask: 'lines', linesClass: 'split-line' });
-      g.from(sp.lines, { yPercent: 110, duration: 1.1, ease: 'power4.out', stagger: 0.09, delay: delay || 0,
-        scrollTrigger: delay !== undefined ? null : { trigger: el, start: 'top 88%' } });
-    }
-    document.fonts.ready.then(function () {
-      $$('[data-split]').forEach(function (el) { splitIn(el); });
-      var ph = $('.page-hero h1');
-      if (ph) { splitIn(ph, 0.1); g.from('.page-hero .crumbs, .page-hero .eyebrow, .page-hero .lede, .page-hero .role', { y: 16, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08, delay: 0.25 }); }
-    });
-
-    /* Reveal blocks in batches */
-    ST.batch('.reveal', { start: 'top 90%', onEnter: function (els) { g.to(els, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', stagger: 0.08, overwrite: true }); } });
-
-    /* Count-up numbers */
-    $$('[data-count]').forEach(function (el) {
-      var end = +el.dataset.count, o = { v: 0 };
-      g.to(o, { v: end, duration: 2, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 95%' }, onUpdate: function () { el.textContent = Math.round(o.v); } });
-    });
-
-    /* Images inside articles and cards wipe in */
-    $$('.prose img, .profile-head .photo, .video-frame').forEach(function (el) {
-      g.fromTo(el, { clipPath: 'inset(12% 12% 12% 12% round 12px)', opacity: 0.2 }, { clipPath: 'inset(0% 0% 0% 0% round 10px)', opacity: 1, duration: 1.3, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' } });
-    });
-    $$('[data-parallax]').forEach(function (el) { g.to(el, { yPercent: -8, ease: 'none', scrollTrigger: { trigger: el, scrub: true } }); });
-
-    /* Home hero: slogan writes on, "speak" gets struck, "fight" is written in */
-    var slogan = $('.slogan');
-    if (slogan) {
-      g.set(slogan, { opacity: 1 });
-      var tl = g.timeline({ delay: 0.15 });
-      g.set('#cwR, #csR', { attr: { width: 0 } });
-      g.set('#cfR', { attr: { x: 222, width: 0 } });
-      g.set('.sl-fight', { transformOrigin: '300px 70px', scale: 1.08, rotate: -3 });
-      tl.from('.hero-media img', { scale: 1.12, duration: 2.6, ease: 'power3.out' }, 0)
-        .from('.hero-media', { clipPath: 'inset(0 0 0 100%)', duration: 1.4, ease: 'power3.inOut' }, 0)
-        .from('.site-header', { y: -30, opacity: 0, duration: 0.9, ease: 'power3.out' }, 0.2)
-        .from('.hero .eyebrow', { y: 16, opacity: 0, duration: 0.8, ease: 'power3.out' }, 0.3)
-        .to('#cwR', { attr: { width: 606 }, duration: 1.9, ease: 'power1.inOut' }, 0.45)
-        .to('#csR', { attr: { width: 606 }, duration: 1.9, ease: 'power1.inOut' }, 0.62)
-        .to('#cfR', { attr: { width: 384 }, duration: 0.75, ease: 'power2.out' }, 2.45)
-        .to('.sl-fight', { scale: 1, rotate: 0, duration: 0.9, ease: 'back.out(2.2)' }, 2.45)
-        .from('.hero-h1, .hero .lede, .hero-actions', { y: 24, opacity: 0, duration: 1, ease: 'power3.out', stagger: 0.12 }, 1.6)
-;
-      g.to('.hero-media img', { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-
-    }
-
-    /* Verdict reel: pinned horizontal scroll on desktop */
-    var reelTrack = $('.reel-track');
-    if (reelTrack && desktop) {
-      var dist = function () { return Math.max(0, reelTrack.scrollWidth - innerWidth); };
-      g.to(reelTrack, { x: function () { return -dist(); }, ease: 'none',
-        scrollTrigger: { trigger: '.reel', start: 'top top', end: function () { return '+=' + dist(); }, pin: true, scrub: 0.8, invalidateOnRefresh: true, anticipatePin: 1 } });
-      $$('.reel-card .amt').forEach(function (el) {
-        g.from(el, { yPercent: 40, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.reel', start: 'top 70%' } });
+  /* ---------- Motion: lightweight, CSS driven ---------- */
+  var io = null;
+  function motionPage() {
+    if (reduce || !('IntersectionObserver' in window)) { doc.classList.remove('motion'); return; }
+    // headings and cards marked for animation get the reveal class
+    $$('[data-split], .grid > .card, .result, .office, .pa-list li, .post, .gallery figure, .badges li, .media-card, .quote').forEach(function (el) { el.classList.add('reveal'); });
+    if (io) io.disconnect();
+    io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target, sibs = el.parentElement ? Array.prototype.filter.call(el.parentElement.children, function (c) { return c.classList.contains('reveal'); }) : [];
+        el.style.transitionDelay = Math.min(sibs.indexOf(el), 6) * 70 + 'ms';
+        el.classList.add('in'); io.unobserve(el);
+        if (el.hasAttribute('data-count-wrap')) countUp(el);
       });
-    }
-
-    /* Practice list: image follows the cursor */
-    var float = $('.pa-float');
-    if (float && desktop) {
-      var xTo = g.quickTo(float, 'x', { duration: 0.6, ease: 'power3' }), yTo = g.quickTo(float, 'y', { duration: 0.6, ease: 'power3' });
-      var list = $('.pa-list');
-      list.addEventListener('pointermove', function (e) { xTo(e.clientX + 190); yTo(e.clientY); });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    $$('.reveal').forEach(function (el) { io.observe(el); });
+    // count-up numbers
+    var co = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { countUp(e.target); co.unobserve(e.target); } });
+    }, { threshold: 0.4 });
+    $$('[data-count]').forEach(function (el) { co.observe(el); });
+    // results carousel arrows
+    var track = $('.reel-track');
+    $$('[data-reel]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var card = track && track.querySelector('.reel-card');
+        if (card) track.scrollBy({ left: +btn.dataset.reel * (card.offsetWidth + 24) * 2, behavior: 'smooth' });
+      });
+    });
+    // practice list: photo follows the cursor (transform only, one frame at a time)
+    var float = $('.pa-float'), list = $('.pa-list');
+    if (float && list && desktop) {
+      var tx = 0, ty = 0, cx = 0, cy = 0, on = false, raf = 0;
+      var tick = function () { cx += (tx - cx) * 0.18; cy += (ty - cy) * 0.18; float.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0) translate(-50%,-50%) scale(' + (on ? 1 : 0.85) + ')'; raf = (Math.abs(tx - cx) > 0.5 || Math.abs(ty - cy) > 0.5) ? requestAnimationFrame(tick) : 0; };
+      list.addEventListener('pointermove', function (e) { tx = e.clientX + 190; ty = e.clientY; if (!raf) raf = requestAnimationFrame(tick); });
       $$('.pa-list a').forEach(function (a) {
         a.addEventListener('pointerenter', function () {
-          var src = a.dataset.img; if (!src) { g.to(float, { opacity: 0, scale: 0.8, duration: 0.3 }); return; }
+          var src = a.dataset.img; on = !!src;
           $$('img', float).forEach(function (i) { i.classList.toggle('on', i.dataset.for === src); });
-          g.to(float, { opacity: 1, scale: 1, duration: 0.45, ease: 'power3.out' });
+          float.style.opacity = on ? 1 : 0;
         });
       });
-      list.addEventListener('pointerleave', function () { g.to(float, { opacity: 0, scale: 0.8, duration: 0.35 }); });
+      list.addEventListener('pointerleave', function () { on = false; float.style.opacity = 0; });
     }
-
-    /* Cards lift in with a stagger */
-    ST.batch('.grid > .card, .grid > .attorney, .result, .office', { start: 'top 92%', onEnter: function (els) { g.from(els, { y: 34, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.07 }); } });
-
-    };
-    window.__rmMotionPage();
-    addEventListener('load', function () { ST.refresh(); });
   }
-  function boot() { pageInit(); startMotion(); }
+  function countUp(el) {
+    var end = +el.dataset.count, t0 = performance.now(), dur = 1400;
+    var step = function (now) { var p = Math.min(1, (now - t0) / dur); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+  window.__rmMotionPage = motionPage;
+
+  function boot() { pageInit(); motionPage(); }
   window.__rmReinit = function () {
-    if (window.ScrollTrigger) ScrollTrigger.getAll().forEach(function (t) { t.kill(); });
-    if (window.gsap) gsap.killTweensOf('*');
-    pageInit();
-    if (window.__rmMotionPage && !reduce) { window.__rmMotionPage(); ScrollTrigger.refresh(); } else { $$('.reveal').forEach(function (e) { e.style.opacity = 1; e.style.transform = 'none'; }); }
+    pageInit(); motionPage();
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
