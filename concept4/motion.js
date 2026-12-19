@@ -18,26 +18,6 @@ if(box){
  const t=new URLSearchParams(location.search).get('topic')
  pick(/^[0-4]$/.test(t)?t:null)
 }
-const waves=q('.ripple')
-if(waves){
- const photo=q('.portrait img')
- waves.innerHTML='<svg viewBox="0 0 1400 740" preserveAspectRatio="none">'+Array.from({length:27},(_,i)=>'<path opacity="'+(.08+i*.008)+'" d="M-50 '+(630+i*6)+' C600 '+(920-i*7)+' 650 '+(125-i*11)+' 1450 '+(200+i*13)+'"/>').join('')+'</svg>'
- const ribbon=q('.ripple svg')
- let tx=0,ty=0,x=0,y=0,frame=0
- function draw(){
-  frame=0
-  if(motion.matches)return
-  x+=(tx-x)*.075;y+=(ty-y)*.075
-  const p=Math.min(1,scrollY/innerHeight)
-  ribbon.style.transform='translate3d('+x*21+'px,'+(y*30-p*62)+'px,0) rotate('+x*4+'deg) scale(1.15)'
-  photo.style.setProperty('--drift',Math.min(2.3,p*4+y*.7)+'%')
-  if(Math.abs(tx-x)+Math.abs(ty-y)>.002)queue()
- }
- function queue(){if(!frame&&!motion.matches)frame=requestAnimationFrame(draw)}
- window.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5;queue()}},{passive:true})
- window.addEventListener('scroll',queue,{passive:true})
- queue()
-}
 if('IntersectionObserver'in window&&!motion.matches){
  const io=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
  if(!isIntersecting)return
@@ -45,4 +25,21 @@ if('IntersectionObserver'in window&&!motion.matches){
  if(!motion.matches)target.animate([{opacity:0,transform:'translateY(30px)'},{opacity:1,transform:'none'}],{duration:820,easing:'cubic-bezier(.2,.8,.2,1)'})
  }),{threshold:.08})
  all('.pair>div,.card,.moment h2,.people h2,.end h2,.offices article,.story article p').forEach(el=>io.observe(el))
+}
+const hero=q('.still'),pans=all('.wide img')
+if(hero||pans.length){
+ let queued=false
+ const sync=()=>{
+  queued=false
+  if(motion.matches)return
+  if(hero&&scrollY<innerHeight*2){
+   hero.style.transform='translateY('+scrollY*.17+'px) scale('+(1+Math.min(scrollY/innerHeight,1)*.11)+')'
+  }
+  for(const img of pans){
+   const b=img.parentElement.getBoundingClientRect()
+   if(b.top<innerHeight&&b.bottom>0)img.style.transform='translateY('+((innerHeight-b.top)/(innerHeight+b.height)-.5)*b.height*.22+'px)'
+  }
+ }
+ function move(){if(!queued){queued=true;requestAnimationFrame(sync)}}
+ addEventListener('scroll',move,{passive:true});addEventListener('resize',move);sync()
 }
