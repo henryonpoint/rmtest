@@ -18,37 +18,37 @@ if(box){
  const t=new URLSearchParams(location.search).get('topic')
  pick(/^[0-4]$/.test(t)?t:null)
 }
-const reel=q('.reel'),letters=q('.type'),cover=q('.cover'),still=q('.reveal'),portrait=q('.reveal img'),tag=q('.reveal p')
-const clamp=v=>Math.max(0,Math.min(v,1))
-const ease=v=>v*v*(3-2*v)
-let frame=0
-function render(){
- frame=0
- if(reel){
-  const range=reel.offsetHeight-q('.screen').offsetHeight
-  const p=range>0?clamp(-reel.getBoundingClientRect().top/range):0
-  const t=ease(clamp(p/.85))
-  const blend=ease(clamp((p-.13)/.54))
-  letters.style.transform='scale('+(1+t*t*4)+')'
-  cover.style.opacity=1-blend
-  cover.inert=blend>.65
-  still.style.opacity=range>0?blend:1
-  portrait.style.transform='scale('+(range>0?1.16-.16*ease(p):1)+')'
-  tag.style.opacity=range>0?ease(clamp((p-.58)/.33)):1
-  tag.style.translate='0 '+(range>0?(1-p)*60:0)+'px'
+const sequence=q('.sequence'),frame=q('.frame')
+if(frame){
+ const shapes=all('#type polygon').map((el,i)=>({
+  el,from:el.getAttribute('points').split(/[, ]/).map(Number),
+  to:i?[.624,0,1,0,1,.248,1,.248,1,.371,1,.371,1,.617,1,.617,1,.752,1,.752,1,1,.624,1]:[0,0,.17,0,.211,0,.235,0,.418,0,.444,0,.48,0,.625,0,.625,1,.36,1,.319,1,.285,1,0,1]
+ }))
+ const ease=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)}
+ let pending=0,previous=-1
+ function update(){
+  pending=0
+  const distance=sequence.offsetHeight-frame.offsetHeight
+  const t=distance>0?Math.max(0,Math.min(1,-sequence.getBoundingClientRect().top/distance)):0
+  if(t===previous)return
+  previous=t
+  const p=ease(t*1.18)
+  frame.style.setProperty('--p',p)
+  frame.style.setProperty('--fade',1-ease(t*4))
+  frame.style.setProperty('--in',ease((t-.66)*3.4))
+  frame.classList.toggle('open',t>.38)
+  q('.lead').inert=q('.rail').inert=t>.38
+  q('.credits a').tabIndex=t>.7||!distance?0:-1
+  for(const {el,from,to} of shapes)el.setAttribute('points',from.map((v,i)=>v+(to[i]-v)*p).join(' '))
  }
- if(!motion.matches)for(const word of all('.word')){
-  const b=word.getBoundingClientRect()
-  if(b.top<innerHeight&&b.bottom>0)word.style.backgroundPositionY=(17+32*(innerHeight-b.top)/(b.height+innerHeight))+'%'
- }
+ function request(){if(!pending)pending=requestAnimationFrame(update)}
+ addEventListener('scroll',request,{passive:true});addEventListener('resize',request);addEventListener('pageshow',request);motion.addEventListener('change',request);update()
 }
-function queue(){if(!frame)frame=requestAnimationFrame(render)}
-addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);addEventListener('pageshow',queue);motion.addEventListener('change',queue);render()
 if('IntersectionObserver'in window&&!motion.matches){
- const observer=new IntersectionObserver(list=>list.forEach(({target,isIntersecting})=>{
+ const observer=new IntersectionObserver(rows=>rows.forEach(({target,isIntersecting})=>{
   if(!isIntersecting)return
   observer.unobserve(target)
-  if(!motion.matches)target.animate([{opacity:.1,translate:'0 35px'},{opacity:1,translate:'0 0'}],{duration:850,easing:'cubic-bezier(.17,.8,.2,1)'})
- }),{threshold:.1})
- all('.split>div,.titles,.portrait,.closing h2,.story article p,.offices article,.compose').forEach(el=>observer.observe(el))
+  if(!motion.matches)target.animate([{opacity:.1,translate:'0 42px'},{opacity:1,translate:'0 0'}],{duration:880,easing:'cubic-bezier(.17,.8,.2,1)'})
+ }),{threshold:.12})
+ all('.manifest p,.aside,.split>div,.portrait,.titles h2,.closing h2,.story article p,.offices article,.compose').forEach(el=>observer.observe(el))
 }
