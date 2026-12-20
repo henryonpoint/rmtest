@@ -1,0 +1,38 @@
+/* Homepage motion. The photo frame stays put and the text remains readable. */
+.home .photo img{transform:none;filter:none}
+.home .chapter .photo:after,.home .btn:before{display:none}
+.home .btn:hover,.home .btn:focus-visible{background:white;color:black}
+.home .light .btn:hover,.home .light .btn:focus-visible{background:black;color:white}
+.home .dock a:hover svg,.home summary:hover span{transform:none;translate:none}
+.home .wide h2{animation:none}
+.home .partner:hover img,.home .partner:focus img{scale:1.018}
+.home .partner img{transition:filter .6s ease,scale .9s ease}
+.home .ledger article:before{height:2px;width:2.5em;transform:scaleX(1)}
+.home .dock{transition:opacity .32s ease,transform .48s var(--ease),visibility .48s}
+.home:not(.away) .dock:not(:focus-within){opacity:0;transform:translateY(12px)}
+@media(hover:none){
+ .home .partner img{filter:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ .home .poster clipPath path{animation-duration:.96s;animation-delay:calc(var(--n)*.045s)}
+ .home .poster image{animation-name:rest;animation-duration:1.85s}
+ .home .point{animation:softFade .4s .68s backwards}
+ .home .caption{animation:softFade .65s .26s backwards}
+ .home dialog[open],.home .answer{animation:softFade .3s ease}
+ .home dialog[open] nav a{animation:none}
+ .home .framed{overflow:hidden;--pan:-6%}
+ .home .chapter:nth-child(even) .framed,.home .giving .framed{--pan:6%}
+ .home .framed:not(.settled) img{transform:translateX(var(--pan)) scale(1.15)}
+ .home .framed.settled img{animation:glide 2.65s cubic-bezier(.25,.1,.25,1) backwards}
+ .home .chapter h2.enter,.home .split h2.enter{--side:-36px;animation:sideIn .95s cubic-bezier(.2,.6,.24,1) backwards}
+ .home .chapter:nth-child(odd) h2.enter{--side:36px}
+ .home #results h2.enter,.home #team h2.enter,.home .ledger article.enter{animation:rise .82s var(--ease) backwards}
+ .home .partner.enter{--side:-5%;animation:sideIn 1.05s cubic-bezier(.2,.6,.24,1) backwards}
+ .home .partner.enter:nth-child(even){--side:5%}
+ .home :is(.partner,.ledger article):focus-within{animation:none}
+ @keyframes glide{from{transform:translateX(var(--pan)) scale(1.15)}to{transform:translateX(0) scale(1)}}
+ @keyframes rest{from{transform:scale(1.08)}to{transform:scale(1)}}
+ @keyframes softFade{from{opacity:0}to{opacity:1}}
+ @keyframes sideIn{from{transform:translateX(var(--side));opacity:.48}to{transform:none;opacity:1}}
+ @keyframes rise{from{transform:translateY(16px);opacity:.55}to{transform:none;opacity:1}}
+}
