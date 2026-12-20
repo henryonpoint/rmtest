@@ -20,10 +20,10 @@ dialog[open]{display:flex;align-items:center;position:fixed;inset:0;max-height:n
 dialog nav{display:grid;gap:1vh;font-size:clamp(29px,8vw,55px);letter-spacing:-.06em;font-weight:680}
 .close{position:absolute;right:5vw;top:24px;transform:rotate(45deg);font-size:28px}
 html:has(dialog[open]){overflow:hidden}
-.opening{padding:0 var(--pad) 2.2vw;min-height:clamp(47vw,calc(100svh - var(--head)),61vw);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.opening{padding:0 var(--pad) 2.2vw;display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden}
 .opening h1{display:contents}
 .stay{display:block;font-weight:740;font-size:8vw;line-height:1;letter-spacing:-.077em;margin-left:-.04em}
-.poster{display:flex;justify-content:space-between;align-items:center;margin:1.7vw 0}
+.poster{display:flex;justify-content:space-between;align-items:center;margin:1.1vw 0 3vw}
 .poster svg{height:auto;display:block}
 .we{width:34.46%}.fight{width:61.8%}
 .poster image{filter:grayscale(1) contrast(1.09);transform-origin:var(--eye);transform-box:view-box}
@@ -92,16 +92,16 @@ footer{padding:5vw 5vw 130px}.footrow{gap:5vw}.footrow a:last-child{font-size:20
 .message{margin:24px 0;padding:10px 18px;border-left:3px solid var(--red)}.compose small{display:block;color:#ccc;margin-top:22px}
 .offices{padding:7vw 5vw}.offices>div{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw}.offices article{padding:2em 0;border-top:var(--line)}.offices a{display:block;margin-top:10px}
 @media(max-aspect-ratio:6/5) and (min-width:761px){
-.opening{min-height:66vw}.chapter{position:relative;height:auto;min-height:68vw}.chapter .photo{position:relative;min-height:68vw}.chapter .photo img{position:absolute}.caption .btn{font-size:2.5vw}
+.chapter{position:relative;height:auto;min-height:68vw}.chapter .photo{position:relative;min-height:68vw}.chapter .photo img{position:absolute}.caption .btn{font-size:2.5vw}
 }
 @media(max-height:610px) and (min-width:761px){.chapter{position:relative;height:auto;min-height:550px}.chapter .photo img{position:absolute}}
 @media(max-width:760px){
 html{--pad:5vw;--head:74px}
 header nav{display:none}.menu{display:block;width:36px;height:44px}.menu svg{width:30px;height:30px}
 .brand{width:min(56vw,275px)}.tel{font-size:14px}
-.opening{min-height:min(194vw,calc(100svh - var(--head)));padding-bottom:6vw}
+.opening{padding-bottom:6vw}
 .stay{font-size:14vw}
-.poster{flex-direction:column;align-items:start;gap:3.2vw;margin:5vw 0}
+.poster{flex-direction:column;align-items:start;gap:3.2vw;margin:2.6vw 0 6vw}
 .we{width:72%}.fight{width:100%}
 .caption{flex-direction:column;gap:4vw;align-items:start}.caption p{font-size:5.35vw}.caption .btn{width:100%;font-size:clamp(20px,5vw,30px);padding:.74em}
 .dock{left:var(--pad);bottom:calc(12px + env(safe-area-inset-bottom))}.dock a{flex:1;justify-content:center;padding:12px 0}
@@ -130,13 +130,7 @@ summary{padding:22px 0;gap:14px}.partner{margin-top:32px}.wide{padding:78vw 6vw 
 ::view-transition-new(root){animation:wipe .55s var(--ease)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.chapter{position:relative}*,*:before,*:after{transition:none!important;animation:none!important}.photo img{transform:none}}
-@media(min-width:761px) and (min-aspect-ratio:6/5){
-.opening{min-height:clamp(47vw,calc(100svh - var(--head)),66vw);justify-content:flex-start}
-.poster{margin-block:auto}
-}
 @media(max-width:760px){
-.opening{min-height:min(200vw,calc(100svh - var(--head)));justify-content:flex-start}
-.poster{margin-block:auto;padding-block:4vw}
 .we{width:79%}
 .stay{letter-spacing:-.06em}
 }
@@ -144,3 +138,54 @@ summary{padding:22px 0;gap:14px}.partner{margin-top:32px}.wide{padding:78vw 6vw 
 @media(prefers-reduced-motion:no-preference){
 .point{animation-fill-mode:backwards}
 }
+
+header{gap:2vw;font-size:clamp(14px,1.38vw,38px)}
+header nav{gap:1.85vw;white-space:nowrap}
+header .tel{white-space:nowrap}
+dialog nav{font-size:clamp(24px,min(8vw,6.5dvh),55px);line-height:1.24}
+dialog[open]{overflow:auto;align-items:safe center}
+.chapter h2{font-size:6.8vw}
+#results{padding:8vw 5vw;background:#141414}
+.ledger,.giving,.notes{display:grid;grid-template-columns:1fr 1fr;gap:4vw}
+.ledger{margin:5vw 0}
+.ledger article,.notes,.roster{border-top:var(--line);padding-top:2.4vw}
+.ledger strong{display:block;font-size:10vw;letter-spacing:-.08em;line-height:1;margin:0 0 .15em -.035em}
+.ledger p,.giving p{font-size:clamp(17px,1.35vw,32px);line-height:1.5;color:#ddd;max-width:32em;margin-top:.6em}
+.notes{grid-template-columns:2fr 1fr;align-items:center}
+.notes p{max-width:60em;color:#bbb;font-size:clamp(14px,1vw,24px)}
+.notes a{justify-self:end;color:#ff735d}
+.notes a:hover,.local a:hover{text-decoration:underline}
+.roster{margin:4vw 0 2vw}
+.bench{grid-template-columns:repeat(3,minmax(0,1fr));margin:0}
+.bench .partner span{font-size:2vw;line-height:1.15}
+.bench img{aspect-ratio:4/5;object-position:50% 15%}
+.associate h1{font-size:6.2vw}
+.associate figure{height:55vw}
+.giving{align-items:center;padding:7vw 5vw 0}
+.giving h3{font-size:4vw;letter-spacing:-.06em;line-height:1}
+.local{align-items:start}
+.outro h2{font-size:11vw}
+@media(max-width:760px){
+header{font-size:16px;gap:4vw}
+.chapter h2,#results h2,.outro h2{font-size:13vw}
+#results{padding:14vw 6vw}
+.ledger,.giving,.notes{grid-template-columns:1fr;gap:9vw}
+.ledger{margin:10vw 0}
+.ledger article,.notes,.roster{padding-top:6vw}
+.ledger strong{font-size:20vw}
+.ledger .eyebrow{margin-bottom:1em}
+.notes a{justify-self:start}
+.roster{margin:10vw 0 6vw}
+.bench{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5vw 4vw}
+.bench .partner{margin:0;background:black}
+.bench .partner span{font-size:4.4vw;align-items:flex-start}
+.bench svg{width:1em;height:1em}
+.associate h1{font-size:12vw}
+.associate figure{height:110vw}
+.giving{padding:12vw 6vw 0}
+.giving h3{font-size:9vw}
+.local{display:flex;flex-direction:column;gap:7vw;padding-top:7vw}
+.local>div+div{margin:0}
+.local>div:first-child{order:3}
+}
+@media(max-height:455px) and (orientation:landscape){dialog nav{grid-template-columns:1fr 1fr;column-gap:6vw}}
