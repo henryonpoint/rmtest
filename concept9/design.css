@@ -298,3 +298,11 @@ summary:hover span{translate:.22em 0}
  .dock{left:auto}.dock a{padding:9px 14px}
 }
 @media(prefers-reduced-motion:reduce){.poster .drift{scale:1}.mono{filter:grayscale(1)}}
+
+@media(max-width:760px) and (orientation:portrait) and (min-aspect-ratio:3/5){
+ .home{--head:58px}
+ .poster{margin:2vw 0 3vw;gap:2vw;max-width:calc((100svh - 124px - 15vw) * .895)}
+ .caption{gap:2vw}
+ .caption .btn{font-size:19px;padding:12px 16px}
+ .opening{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+}
