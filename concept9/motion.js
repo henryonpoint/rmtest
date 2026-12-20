@@ -51,30 +51,59 @@ if(opening){
   poster.addEventListener('pointerleave',()=>{poster.style.removeProperty('--dx');poster.style.removeProperty('--dy')})
  }
 }
-const photos=all('.photo'),chapters=all('.chapter')
+const photos=Array.from(all('.photo')),chapters=Array.from(all('.chapter'))
+const portraits=Array.from(all('.partners:not(.bench) .partner,.giving figure'))
+const posterArt=q('.poster'),point=q('.point')
+const clamp=n=>Math.min(1,Math.max(0,n))
+function ease(n){n=clamp(n);return n*n*(3-2*n)}
 let raf=0
 function update(){
  raf=0
  if(!opening)return
- const h=innerHeight, y=scrollY
- document.body.classList.toggle('away',y>opening.offsetHeight*.32)
+ const h=innerHeight, y=Math.max(0,scrollY),cover=opening.offsetHeight
+ const maxScroll=document.documentElement.scrollHeight-h
+ const sticky=getComputedStyle(chapters[0]).position==='sticky'
+ const scenes=photos.map(t=>t.getBoundingClientRect())
+ const blocks=chapters.map(t=>t.getBoundingClientRect())
+ const cards=portraits.map(t=>t.getBoundingClientRect())
+ document.body.classList.toggle('away',y>cover*.32)
  if(motion.matches)return
- rail.style.setProperty('--read',Math.min(1,Math.max(0,y/Math.max(1,document.documentElement.scrollHeight-h))))
- if(y<opening.offsetHeight+160){
-  const progress=Math.min(1,Math.max(0,y/opening.offsetHeight))
-  all('.drift').forEach((el,i)=>el.setAttribute('transform','translate(0 '+progress*(i?16:12)+')'))
-  q('.point').style.transform='rotate('+progress*90+'deg)'
+ rail.style.setProperty('--read',clamp(y/Math.max(1,maxScroll)))
+ if(y<cover+200){
+  const p=clamp(y/cover)
+  posterArt.style.setProperty('--ink',1-ease(p*2.55))
+  posterArt.style.setProperty('--push',1+.18*ease(p*1.5))
+  point.style.transform='rotate('+ease(p*1.85)*90+'deg)'
  }
- photos.forEach(photo=>{
-  const rect=photo.getBoundingClientRect()
-  if(rect.bottom<0||rect.top>h)return
-  const amount=(h-rect.top)/(h+rect.height)
-  photo.style.setProperty('--travel',(amount-.5)*10+'%')
+ photos.forEach((photo,i)=>{
+  const r=scenes[i]
+  if(r.bottom<0||r.top>h)return
+  const amount=(h-r.top)/(h+r.height)
+  const enter=ease((h-r.top)/Math.min(.78*h,r.height*.92))
+  const left=1-enter
+  photo.style.setProperty('--travel',(amount-.5)*9+'%')
+  photo.style.setProperty('--bars',left*6+'%')
+  photo.style.setProperty('--sides',left*(i===3?12:7)+'%')
+  photo.style.setProperty('--zoom',1.1+left*.24)
+  photo.style.setProperty('--silver',left*.98)
+  photo.style.setProperty('--wash',left*.32)
  })
  chapters.forEach((el,i)=>{
-  if(!chapters[i+1]||getComputedStyle(el).position!=='sticky'){el.style.opacity='';return}
-  const overlap=Math.min(1,Math.max(0,1-chapters[i+1].getBoundingClientRect().top/h))
-  el.style.opacity=String(1-overlap*.7)
+  const r=blocks[i]
+  if(r.bottom<0||r.top>h)return
+  const incoming=ease((h-r.top)/(.85*h))
+  const overlap=sticky&&blocks[i+1]?ease(1-blocks[i+1].top/h):0
+  el.style.opacity=String(1-overlap*.62)
+  el.style.setProperty('--recede',1-overlap*.075)
+  el.style.setProperty('--rise',((1-incoming)*46-overlap*42)+'px')
+  el.style.setProperty('--rule',incoming)
+ })
+ portraits.forEach((card,i)=>{
+  const r=cards[i]
+  if(r.bottom<0||r.top>h+100)return
+  const left=1-ease((h-r.top)/(.82*h))
+  card.style.setProperty('--offset',left*(i===1&&innerWidth>760?76:24)+'px')
+  card.style.setProperty('--closeup',1+left*.14)
  })
 }
 function request(){if(!raf)raf=requestAnimationFrame(update)}
@@ -82,7 +111,7 @@ if(opening){
  addEventListener('scroll',request,{passive:true})
  addEventListener('resize',request)
  addEventListener('pageshow',request)
- motion.addEventListener('change',()=>{rail.style.removeProperty('--read');chapters.forEach(el=>el.style.opacity='');all('.drift').forEach(el=>el.removeAttribute('transform'));request()})
+ motion.addEventListener('change',()=>{rail.style.removeProperty('--read');chapters.forEach(el=>el.style.opacity='');point.style.transform='';posterArt.style.removeProperty('--ink');posterArt.style.removeProperty('--push');request()})
  update()
 }
 
