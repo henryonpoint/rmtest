@@ -1,0 +1,29 @@
+header .menu{display:flex;align-items:center;justify-content:center;gap:.45em;font-weight:650;min-height:44px}
+header .menu svg{width:1.55em;height:1.55em}
+header .menu:hover,#nav .close:hover,#nav a:hover{color:var(--red)}
+#nav[open]{display:block;padding:0 5vw max(28px,env(safe-area-inset-bottom));background:#090909;overscroll-behavior:contain;animation:openDirectory .44s var(--ease)}
+.menuTop,.menuEnd{display:flex;align-items:center;justify-content:space-between}
+.menuTop{position:sticky;top:0;z-index:2;background:#090909;padding:clamp(14px,2vw,40px) 0;border-bottom:var(--line)}
+.menuTop .brand{max-width:300px}
+#nav .close{position:static;width:44px;height:44px;display:grid;place-items:center}
+#nav nav{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:5vw;padding:clamp(32px,5vh,90px) 0;letter-spacing:-.055em;line-height:1.2;font-size:clamp(28px,min(4.2vw,6.1vh),88px)}
+#nav nav a{display:block;width:fit-content;padding:.085em 0;animation:none}
+#nav nav a:hover{transform:translateX(4px)}
+#nav nav a{transition:transform .32s var(--ease),color .2s}
+#nav .directory{font-size:clamp(17px,1.5vw,32px);font-weight:520;letter-spacing:-.025em}
+#nav .directory a{padding:.36em 0}
+#nav h2{font-size:clamp(12px,.88vw,21px);font-weight:700;line-height:1.4;letter-spacing:.13em;text-transform:uppercase;color:#ff735d;margin:.6em 0 1.1em}
+#nav a+h2{margin-top:2.25em}
+.menuEnd{border-top:var(--line);padding-top:22px;font-weight:650;font-size:clamp(18px,1.8vw,36px);letter-spacing:-.035em}
+.menuEnd a:last-child{color:#ff735d}
+#practice details{scroll-margin-top:6vh}
+@keyframes openDirectory{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
+@media(max-width:960px){header .menu span{display:none}header .menu svg{width:28px;height:28px}}
+@media(max-width:760px){
+ #nav nav{grid-template-columns:1fr;gap:26px;padding:20px 0 32px;font-size:clamp(30px,8vw,42px)}
+ #nav nav a{min-height:44px;display:flex;align-items:center}
+ #nav .directory{border-top:var(--line);padding-top:14px;font-size:20px}
+ #nav h2{margin-bottom:8px}
+ .menuTop .brand{width:60vw}
+}
+@media(prefers-reduced-motion:reduce){#nav[open]{animation:none}#nav nav a:hover{transform:none}}

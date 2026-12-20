@@ -75,3 +75,16 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
   poster.style.removeProperty('--dy')
  })
 }
+
+function showMatter(){
+ const item=document.getElementById(location.hash.slice(1))
+ if(!item?.matches('details[name="matters"]'))return
+ item.open=true
+ requestAnimationFrame(()=>item.scrollIntoView({block:'start'}))
+}
+addEventListener('hashchange',showMatter)
+panel.addEventListener('click',e=>{
+ const link=e.target.closest('a')
+ if(link&&link.hash===location.hash&&link.hash.startsWith('#case-'))showMatter()
+})
+showMatter()
