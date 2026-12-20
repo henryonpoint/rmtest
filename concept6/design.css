@@ -108,3 +108,6 @@ summary{padding:23px 0}.scene{height:96vw}.scene h2{font-size:13vw;max-width:6em
 .offices>div:last-child{grid-template-columns:1fr;gap:30px;margin-top:32px}.office img{height:70vw}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(min-width:761px){.strip{padding-right:calc(240px + 3vw)}}
+h2,.inner h1{letter-spacing:-.058em}
+@media(max-width:760px){.home .poster{padding-bottom:82px}.home .strip{position:relative}.home .dock{width:fit-content;max-width:92vw}}
