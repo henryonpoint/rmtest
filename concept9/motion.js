@@ -76,6 +76,7 @@ function update(){
   point.style.transform='rotate('+ease(p*1.85)*90+'deg)'
  }
  photos.forEach((photo,i)=>{
+  if(i<2)return
   const r=scenes[i]
   if(r.bottom<0||r.top>h)return
   const amount=(h-r.top)/(h+r.height)
@@ -121,6 +122,28 @@ if('IntersectionObserver' in window){
  const curve='cubic-bezier(.16,.8,.2,1)'
  const active=new Set()
  motion.addEventListener('change',()=>{if(motion.matches)active.forEach(a=>a.cancel())})
+ // These two photographs move inside fixed frames, independent of scroll speed.
+ const pan=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+   if(!entry.isIntersecting||entry.intersectionRatio<.12)continue
+   const frame=entry.target
+   pan.unobserve(frame)
+   const img=frame.querySelector('img')
+   const play=()=>{
+    if(!motion.matches)frame.classList.add('arrived')
+   }
+   if(img.complete)play()
+   else img.addEventListener('load',play,{once:true})
+  }
+ },{threshold:[0,.12]})
+ chapters.slice(0,2).forEach(chapter=>{
+  const frame=chapter.querySelector('.photo')
+  if(!motion.matches)frame.classList.add('pan')
+  pan.observe(frame)
+ })
+ motion.addEventListener('change',()=>{
+  if(motion.matches)all('.photo.pan').forEach(frame=>frame.classList.remove('pan'))
+ })
  const show=new IntersectionObserver(rows=>rows.forEach(({target:t,isIntersecting})=>{
   if(!isIntersecting)return
   show.unobserve(t)
