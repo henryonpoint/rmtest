@@ -31,7 +31,7 @@ html:has(dialog[open]){overflow:hidden}
 .we{--eye:68% 36%}.fight{--eye:51.5% 35%}
 .caption,.footrow,summary,.partner span{justify-content:space-between}
 .caption p{font-size:3vw;font-weight:660;letter-spacing:-.055em;line-height:1.06}
-.btn{background:#f32d11;color:white;justify-content:space-between;width:fit-content;gap:1.2em;font-size:clamp(18px,1.7vw,40px);line-height:1.15;padding:.64em .9em;letter-spacing:-.04em;font-weight:660;transition:color .3s,background .3s}
+.btn{background:#da2810;color:white;justify-content:space-between;width:fit-content;gap:1.2em;font-size:clamp(18px,1.7vw,40px);line-height:1.15;padding:.64em .9em;letter-spacing:-.04em;font-weight:660;transition:color .3s,background .3s}
 .caption .btn{font-size:2.24vw;gap:.38em;padding:.46em .64em}
 .btn svg,.partner svg,.answer svg{transition:transform .45s var(--ease);stroke-width:2.2}
 .btn:hover{background:white;color:black}.light .btn:hover{color:white;background:black}.btn:hover svg,.partner:hover svg{transform:translate(12%,-12%)}
@@ -46,7 +46,7 @@ h3{font-size:clamp(25px,2.05vw,60px);letter-spacing:-.05em;line-height:1.1}
 .eyebrow{gap:12px;margin-bottom:2.4em}
 .eyebrow i{width:.8em;height:.8em;background:var(--red)}
 .chapter{height:max(100svh,48vw);display:grid;grid-template-columns:1fr 1fr;align-items:center;background:#101010;position:sticky;top:0;overflow:hidden;box-shadow:0 -20px 95px #0004}
-.chapter:nth-child(2){background:#bf210d}.chapter:nth-child(2) i{background:white}.chapter:nth-child(2) figure{order:2}
+.chapter:nth-child(2){background:#b82411}.chapter:nth-child(2) i{background:white}.chapter:nth-child(2) figure{order:2}
 .chapter>div{padding:5vw}
 .chapter p,.statement p,.local p,.answer,.inner p,.story ul{font-size:clamp(17px,1.33vw,33px);letter-spacing:-.015em;line-height:1.55}
 .chapter p,.local p,.profile p,.reach p,.offices p{margin:1.5em 0;max-width:34em}
@@ -127,7 +127,7 @@ summary{padding:22px 0;gap:14px}.partner{margin-top:32px}.wide{padding:78vw 6vw 
 .caption{animation:in .65s .24s var(--ease) both}
 .inner h1,.inner figure,.compose{animation:in .9s var(--ease) both}
 @view-transition{navigation:auto}
-::view-transition-new(root){animation:wipe .55s var(--ease)}
+
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.chapter{position:relative}*,*:before,*:after{transition:none!important;animation:none!important}.photo img{transform:none}}
 @media(max-width:760px){
@@ -189,3 +189,58 @@ header{font-size:16px;gap:4vw}
 .local>div:first-child{order:3}
 }
 @media(max-height:455px) and (orientation:landscape){dialog nav{grid-template-columns:1fr 1fr;column-gap:6vw}}
+
+h2 em{display:block;font-style:normal}
+.ledger article{position:relative;border-color:#ffffff26}
+.ledger strong>span{display:inline-flex;padding:0 .045em .09em 0;overflow:hidden;vertical-align:top}
+.ledger b{display:block;font-weight:inherit}
+.ledger strong{line-height:.93}
+.ledger .eyebrow{margin-bottom:1.8em}
+.ledger article:before,header nav a:after,.partner span:after{content:"";position:absolute;height:2px;left:0;right:0;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.ledger article:before{top:-1px;width:3rem}
+header nav a{position:relative}
+header nav a:after,.partner span:after{bottom:-3px}
+.partner span:after{bottom:0}
+:is(header nav a):is(:hover,:focus-visible):after,.partner:is(:hover,:focus-visible) span:after,.ledger article:hover:before{transform:scaleX(1)}
+.giving figure{overflow:hidden}
+.giving figure img{display:block}
+.bench .partner span{background:black}
+.btn{position:relative;isolation:isolate;overflow:hidden}
+.btn:before{content:"";position:absolute;inset:0;background:white;z-index:-1;transform:translateX(-102%);transition:transform .38s var(--ease)}
+.light .btn:before{background:#111}
+.btn:hover{background:#da2810}
+.light .btn:hover{background:#da2810}
+.btn:hover:before,.btn:focus-visible:before{transform:translateX(0)}
+.btn:focus-visible{color:black}.light .btn:focus-visible{color:white}
+.dock a{transition:background .25s,color .25s}
+.readline{pointer-events:none;position:fixed;inset:0 0 auto;height:3px;z-index:9;background:var(--red);transform-origin:left;transform:scaleX(var(--read,0))}
+@media(prefers-reduced-motion:no-preference){
+@keyframes liftLine{from{clip-path:inset(0 0 100% 0);transform:translateY(.55em)}to{clip-path:inset(-15%);transform:none}}
+@keyframes digit{from{transform:translateY(115%)}to{transform:none}}
+@keyframes expose{from{scale:1.12}to{scale:1}}
+@keyframes glance{0%,100%{opacity:0}42%{opacity:.32}}
+@keyframes shift{from{transform:translateX(-115%)}to{transform:translateX(115%)}}
+.poster svg{overflow:hidden}
+.poster .drift{transition:translate .65s var(--ease);translate:var(--dx,0px) var(--dy,0px)}
+.poster .shine{animation:glance 1.25s .8s both,shift 1.25s .8s both;transform-box:fill-box;pointer-events:none}
+.fight .shine{animation-delay:1.12s}
+.rolling em{animation:liftLine .86s var(--ease) both}
+.rolling em+em{animation-delay:.09s}
+.rolling b{animation:digit .83s calc(.05s + var(--index)*.058s) var(--ease) both}
+.partner.rolling img,.giving .rolling img{animation:expose 1.4s var(--ease) backwards}
+dialog[open] nav a{animation:in .52s calc(var(--order)*38ms) var(--ease) backwards}
+.partner img,.profile figure img{view-transition-name:var(--portrait)}
+::view-transition-group(*){animation-duration:.68s;animation-timing-function:var(--ease)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.36s}
+.dock{view-transition-name:contact-dock}
+summary span{transition:translate .45s var(--ease)}
+summary:hover span{translate:.22em 0}
+.dock a:hover svg{transform:rotate(-9deg) scale(1.13)}
+.dock svg{transition:transform .4s var(--ease)}
+@supports(animation-timeline:view()){
+.wide h2{animation:panText linear both;animation-timeline:view();animation-range:entry 0% cover 80%}
+@keyframes panText{from{translate:0 30%}to{translate:0 -16%}}
+}
+}
+@media(hover:none){.partner.in-view img{filter:grayscale(0)}}
+@media(max-width:760px){.ledger .eyebrow{margin-bottom:1.35em}.ledger article{padding-top:7vw}}
