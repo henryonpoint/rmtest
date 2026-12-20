@@ -11,7 +11,7 @@ if(box){
  function pick(n){
   all('.choices button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===n))
   box.textContent=drafts[n]?'Hello, '+drafts[n]+' Could we schedule a free consultation?':initial
-  q('#compose').href='sms:+19362617591'+(/iPhone|iPad|iPod/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(box.textContent)
+  q('#compose').href='sms:+17135752903'+(/iPhone|iPad|iPod/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(box.textContent)
   if(!motion.matches)box.animate([{opacity:.25,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:260})
  }
  all('.choices button').forEach(b=>b.onclick=()=>pick(b.getAttribute('aria-pressed')==='true'?null:b.dataset.n))
