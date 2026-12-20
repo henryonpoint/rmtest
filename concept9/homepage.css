@@ -36,3 +36,17 @@
  @keyframes sideIn{from{transform:translateX(var(--side));opacity:.48}to{transform:none;opacity:1}}
  @keyframes rise{from{transform:translateY(16px);opacity:.55}to{transform:none;opacity:1}}
 }
+
+.home .chapter:first-child img{object-position:65% 32%}
+.home .chapter:first-child .photo{--pan:-3%}
+.resultIntro{display:grid;grid-template-columns:40% 1fr;align-items:center;gap:5vw}
+.resultIntro img{aspect-ratio:1.65;object-fit:cover;object-position:50% 20%}
+#community>h2{padding:5vw 5vw 0}
+#community .giving{padding-top:4vw}
+@media(max-width:760px){
+ .resultIntro{display:block}
+ .resultIntro figure{margin-top:8vw}
+ .resultIntro img{aspect-ratio:1.36}
+ #community>h2{font-size:13vw;padding:7vw 6vw 0}
+ #community .giving{padding-top:8vw}
+}
