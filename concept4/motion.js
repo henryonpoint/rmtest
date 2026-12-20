@@ -24,9 +24,9 @@ if('IntersectionObserver'in window&&!motion.matches){
  io.unobserve(target)
  if(!motion.matches)target.animate([{opacity:0,transform:'translateY(30px)'},{opacity:1,transform:'none'}],{duration:820,easing:'cubic-bezier(.2,.8,.2,1)'})
  }),{threshold:.08})
- all('.pair>div,.card,.moment h2,.people h2,.end h2,.offices article,.story article p').forEach(el=>io.observe(el))
+ all('.pair>div,.card,.verse h2,.label h2,.people h2,.end h2,.offices article,.story article p').forEach(el=>io.observe(el))
 }
-const hero=q('.still'),pans=all('.wide img')
+const hero=q('.still'),pans=all('.wide img,.verse figure img')
 if(hero||pans.length){
  let queued=false
  const sync=()=>{
@@ -43,3 +43,26 @@ if(hero||pans.length){
  function move(){if(!queued){queued=true;requestAnimationFrame(sync)}}
  addEventListener('scroll',move,{passive:true});addEventListener('resize',move);sync()
 }
+const cuts=all('.list details'),record=q('.vinyl')
+let rotation=0
+cuts.forEach((el,i)=>el.addEventListener('toggle',()=>{
+ if(!el.open)return
+ q('.cut').textContent='0'+(i+1)
+ rotation+=144
+ record.style.transform='rotate('+rotation+'deg)'
+}))
+const signals=all('.signal')
+function pulse(el,origin){
+ if(motion.matches)return
+ Array.from(el.children).forEach((bar,i)=>bar.animate([{scale:'1 1'},{scale:'1 .18',offset:.3},{scale:'1 1.12',offset:.65},{scale:'1 1'}],{duration:680,delay:Math.abs(origin-i)*21}))
+}
+if('IntersectionObserver'in window){
+ const watch=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
+ if(!isIntersecting)return
+ watch.unobserve(target)
+ if(target.matches('.signal'))pulse(target,0)
+ else if(!motion.matches)target.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)'}],{duration:1000,easing:'cubic-bezier(.2,.8,.22,1)'})
+ }),{threshold:.15})
+ all('.signal,.verse figure,.story aside img').forEach(el=>watch.observe(el))
+}
+signals.forEach(el=>el.onpointerenter=e=>pulse(el,(e.clientX-el.getBoundingClientRect().left)/el.clientWidth*45))
