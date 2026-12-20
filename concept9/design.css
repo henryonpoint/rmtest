@@ -24,7 +24,10 @@ html:has(dialog[open]){overflow:hidden}
 .opening h1{display:contents}
 
 .poster{display:flex;justify-content:space-between;align-items:center;margin:2.1vw 0 3vw}
-.poster svg{height:auto;display:block}
+.poster svg{width:100%;height:auto;display:block}
+.mono{display:block;-webkit-filter:grayscale(100%);filter:grayscale(100%)}
+.fight{position:relative;display:block}
+.point{position:absolute;right:0;top:79.2123%;width:7.8788%;height:18.3807%;background:var(--red);transform-origin:center}
 .we{width:34.46%}.fight{width:61.8%}
 .poster image{filter:grayscale(1) contrast(1.09);transform-origin:var(--eye);transform-box:view-box}
 .fight image{filter:grayscale(1) brightness(1.38) contrast(1.06)}
