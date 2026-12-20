@@ -18,38 +18,6 @@ if(box){
  const t=new URLSearchParams(location.search).get('topic')
  pick(/^[0-4]$/.test(t)?t:null)
 }
-const still=q('.scene img'),hero=q('.opening'),canvas=q('canvas')
-if(hero){
- const context=canvas.getContext('2d')
- const dust=Array.from({length:95},()=>({x:Math.random(),y:Math.random(),speed:Math.random()*.022+.003,r:Math.random()*1.5+.3,phase:Math.random()*Math.PI*2}))
- let width,height,raf=0,start=performance.now()
- function resize(){
-  width=canvas.width=hero.clientWidth
-  height=canvas.height=hero.clientHeight
-  request()
- }
- function request(){if(!raf&&!motion.matches)raf=requestAnimationFrame(draw)}
- function draw(now){
-  raf=0
-  if(motion.matches)return
-  const seconds=Math.min(4.9,(now-start)/1000)
-  const offset=Math.min(height,scrollY)
-  q('.portraits').style.setProperty('--y',offset*.105+'px')
-  const b=still.parentElement.getBoundingClientRect()
-  still.style.setProperty('--drift',Math.max(-6,Math.min(6,12*((innerHeight-b.top)/(innerHeight+b.height)-.5)))+'%')
-  if(offset>=height)return
-  context.clearRect(0,0,width,height)
-  context.fillStyle='#f7c182'
-  for(const d of dust){
-   const x=d.x*width+Math.sin(d.phase+seconds*.4)*13
-   const y=((1+d.y-seconds*d.speed)%1)*height-offset*d.r*.12
-   context.globalAlpha=(.13+.115*Math.cos(d.phase+seconds*.85))*Math.min(1,seconds)
-   context.beginPath();context.arc(x,y,d.r,0,Math.PI*2);context.fill()
-  }
-  if(seconds<4.9)request()
- }
- addEventListener('resize',resize);addEventListener('scroll',request,{passive:true});motion.addEventListener('change',resize);resize()
-}
 if('IntersectionObserver'in window&&!motion.matches){
  const observer=new IntersectionObserver(rows=>rows.forEach(({target,isIntersecting})=>{
   if(!isIntersecting)return
@@ -57,4 +25,16 @@ if('IntersectionObserver'in window&&!motion.matches){
   if(!motion.matches)target.animate([{opacity:.15,transform:'translateY(32px)'},{opacity:1,transform:'none'}],{duration:1050,easing:'cubic-bezier(.17,.8,.2,1)'})
  }),{threshold:.08})
  all('.statement,.names a,.docket,#answers h2,.outro div,.profile figure,.offices article,.compose').forEach(el=>observer.observe(el))
+}
+const cover=q('.opening')
+if(cover&&!motion.matches){
+ let frame
+ function follow(){
+  frame=0
+  const y=Math.min(scrollY,cover.offsetHeight)
+  cover.style.setProperty('--lift',y*.24+'px')
+  cover.style.setProperty('--slide',y*.078+'px')
+ }
+ addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(follow)},{passive:true})
+ follow()
 }
