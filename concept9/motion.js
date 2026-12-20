@@ -72,7 +72,7 @@ function update(){
  if(y<cover+200){
   const p=clamp(y/cover)
   posterArt.style.setProperty('--ink',1-ease(p*2.55))
-  posterArt.style.setProperty('--push',1+.18*ease(p*1.5))
+  posterArt.style.setProperty('--push',1+.085*ease(p*1.5))
   point.style.transform='rotate('+ease(p*1.85)*90+'deg)'
  }
  photos.forEach((photo,i)=>{
@@ -82,6 +82,8 @@ function update(){
   const enter=ease((h-r.top)/Math.min(.78*h,r.height*.92))
   const left=1-enter
   photo.style.setProperty('--travel',(amount-.5)*9+'%')
+  const entrance=1-ease((h-r.top)/Math.min(.63*h,.85*r.height))
+  photo.style.setProperty('--slide',((i%2?1:-1)*entrance*(i===0?22:48))+'%')
   photo.style.setProperty('--bars',left*6+'%')
   photo.style.setProperty('--sides',left*(i===3?12:7)+'%')
   photo.style.setProperty('--zoom',1.1+left*.24)
@@ -116,16 +118,31 @@ if(opening){
 }
 
 if('IntersectionObserver' in window){
- const ease='cubic-bezier(.16,.8,.2,1)'
+ const curve='cubic-bezier(.16,.8,.2,1)'
+ const active=new Set()
+ motion.addEventListener('change',()=>{if(motion.matches)active.forEach(a=>a.cancel())})
  const show=new IntersectionObserver(rows=>rows.forEach(({target:t,isIntersecting})=>{
   if(!isIntersecting)return
   show.unobserve(t)
   if(motion.matches)return
   t.classList.add('rolling')
   if(t.querySelector('em'))return
-  const photo=t.matches('.partner,figure'),delay=t.matches('.chapter p,.partner:nth-child(even),.ledger article:nth-child(even)')?90:0
-  const frames=photo?[{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0)'}]:[{opacity:0,transform:'translateY(32px)'},{opacity:1,transform:'none'}]
-  t.animate(frames,{duration:photo?950:720,delay,easing:ease,fill:'backwards'})
+  const chapter=t.closest('.chapter')
+  const pic=t.matches('.partner,figure')
+  const side=chapter?(chapter.matches(':nth-child(even)')?-1:1):
+   t.matches('.partner:nth-child(even),.ledger article:nth-child(even),.giving>div,.local>div:last-child,.wide h2,.split details')?1:-1
+  const distance=pic?36:t.matches('h2')?24:t.matches('.ledger article')?28:14
+  const offset=side*distance
+  const first={opacity:pic ? .45 : 0,transform:'translate3d('+offset+'%,0,0)'}
+  const end={opacity:1,transform:'translate3d(0,0,0)'}
+  if(pic){
+   first.clipPath=side<0?'inset(0 52% 0 0)':'inset(0 0 0 52%)'
+   end.clipPath='inset(0)'
+  }
+  const delay=t.matches('.chapter p,.partner:nth-child(even),.ledger article:nth-child(even)')?95:0
+  const a=t.animate([first,end],{duration:pic?1060:825,delay,easing:curve,fill:'backwards'})
+  active.add(a)
+  a.onfinish=a.oncancel=()=>active.delete(a)
  }),{threshold:.08})
  all('.chapter h2,.chapter p,.chapter .eyebrow,.partner,.wide h2,#results h2,.ledger article,.giving>*,.local>div,.split h2,#team h2,.outro h2,.offices article,.story article,.split details').forEach(t=>show.observe(t))
  const focus=new IntersectionObserver(rows=>rows.forEach(({target,isIntersecting})=>target.classList.toggle('in-view',isIntersecting)),{rootMargin:'-25% 0px -25% 0px'})
