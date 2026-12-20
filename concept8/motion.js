@@ -50,5 +50,5 @@ if('IntersectionObserver'in window&&!motion.matches){
   observer.unobserve(target)
   if(!motion.matches)target.animate([{opacity:.1,translate:'0 42px'},{opacity:1,translate:'0 0'}],{duration:880,easing:'cubic-bezier(.17,.8,.2,1)'})
  }),{threshold:.12})
- all('.manifest p,.aside,.split>div,.portrait,.titles h2,.closing h2,.story article p,.offices article,.compose').forEach(el=>observer.observe(el))
+ all('.beat,.aside,#work>div,#answers article,.portrait,.closing h2,.story article p,.offices article,.compose').forEach(el=>observer.observe(el))
 }
