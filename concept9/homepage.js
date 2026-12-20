@@ -16,7 +16,7 @@ function paint(){
  document.body.classList.toggle('away',y>height*(away ? .32 : .48))
  const t=limit(y/(.58*height))
  poster.style.setProperty('--ink',motion.matches?1:1-t*t*(3-2*t))
- poster.style.setProperty('--push',motion.matches?1:1+.065*t*t*(3-2*t))
+ poster.style.setProperty('--push',motion.matches?1:1+.105*t*t*(3-2*t))
  rail.style.setProperty('--read',motion.matches?0:limit(y/length))
 }
 function schedule(){if(!frame)frame=requestAnimationFrame(paint)}
@@ -28,7 +28,7 @@ paint()
 
 // Observe the frame, never the translated image. Keep the timing independent of swipe speed.
 const frames=all('.chapter .photo,.resultIntro figure,.giving figure,.outro .photo')
-const elements=all('.chapter>div,.split h2,.split>div+div,#results h2,.ledger article,#team h2,.partner,#community h2,.giving>div,.local>div,.outro>div')
+const elements=all('.chapter>div,.split h2,.split details,#results h2,.ledger article,#team h2,.partner,#community h2,.giving>div,.local>div,.outro>div')
 let scenes, entrances
 function configure(){
  scenes?.disconnect()
@@ -51,8 +51,10 @@ function configure(){
   }
  },{threshold:.13})
  entrances=new IntersectionObserver(entries=>{
+  let delay=0
   for(const entry of entries){
    if(!entry.isIntersecting)continue
+   if(entry.target.matches("details"))entry.target.style.setProperty("--delay",`${Math.min(delay++,4)*70}ms`)
    entrances.unobserve(entry.target)
    if(!motion.matches)entry.target.classList.add('enter')
   }
