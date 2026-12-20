@@ -153,3 +153,7 @@ header .brand{width:min(56vw,280px)}header{height:70px}.menu{justify-content:end
 }
 @media(min-width:761px){.label{font-size:4.85vw;bottom:calc(min(7svh,5vw) + max(6.6vw,60px))}.intro{bottom:min(7svh,5vw)}}
 @media(max-width:360px){.intro{gap:10px}.intro .btn{padding:14px 12px;gap:6px}}
+.city text{font-kerning:none;letter-spacing:-.033em}
+@media(min-width:761px){.duo{left:32.4vw}.label{font-size:4.7vw}.intro .btn{font-size:max(13px,1.14vw)}}
+@media(min-width:761px) and (max-width:1000px){.intro{gap:1.5vw}.intro .btn{gap:1vw}.film{font-size:12px}}
+@media(min-aspect-ratio:19/10) and (min-width:1001px){.opening{height:max(50vw,100svh)}.intro{bottom:3vw}.label{bottom:9.2vw}}
