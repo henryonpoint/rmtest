@@ -1,4 +1,4 @@
-/* Homepage motion. The photo frame stays put and the text remains readable. */
+/* Alternate image reveals and headings, keeping reading areas stable. */
 .home .photo img{transform:none;filter:none}
 .home .chapter .photo:after,.home .btn:before{display:none}
 .home .btn:hover,.home .btn:focus-visible{background:white;color:black}
@@ -10,35 +10,8 @@
 .home .ledger article:before{height:2px;width:2.5em;transform:scaleX(1)}
 .home .dock{transition:opacity .32s ease,transform .48s var(--ease),visibility .48s}
 .home:not(.away) .dock:not(:focus-within){opacity:0;transform:translateY(12px)}
-@media(hover:none){
- .home .partner img{filter:none}
-}
-@media(prefers-reduced-motion:no-preference){
- .home .poster clipPath path{animation-duration:.96s;animation-delay:calc(var(--n)*.045s)}
- .home .poster image{animation-name:rest;animation-duration:1.85s}
- .home .point{animation:softFade .4s .68s backwards}
- .home .caption{animation:softFade .65s .26s backwards}
- .home dialog[open],.home .answer{animation:softFade .3s ease}
- .home dialog[open] nav a{animation:none}
- .home .framed{overflow:hidden;--pan:-6%}
- .home .chapter:nth-child(even) .framed,.home .giving .framed{--pan:6%}
- .home .framed:not(.settled) img{transform:translateX(var(--pan)) scale(1.15)}
- .home .framed.settled img{animation:glide 2.65s cubic-bezier(.25,.1,.25,1) backwards}
- .home .chapter h2.enter,.home .split h2.enter{--side:-36px;animation:sideIn .95s cubic-bezier(.2,.6,.24,1) backwards}
- .home .chapter:nth-child(odd) h2.enter{--side:36px}
- .home #results h2.enter,.home #team h2.enter,.home .ledger article.enter{animation:rise .82s var(--ease) backwards}
- .home .partner.enter{--side:-5%;animation:sideIn 1.05s cubic-bezier(.2,.6,.24,1) backwards}
- .home .partner.enter:nth-child(even){--side:5%}
- .home :is(.partner,.ledger article):focus-within{animation:none}
- @keyframes glide{from{transform:translateX(var(--pan)) scale(1.15)}to{transform:translateX(0) scale(1)}}
- @keyframes rest{from{transform:scale(1.08)}to{transform:scale(1)}}
- @keyframes softFade{from{opacity:0}to{opacity:1}}
- @keyframes sideIn{from{transform:translateX(var(--side));opacity:.48}to{transform:none;opacity:1}}
- @keyframes rise{from{transform:translateY(16px);opacity:.55}to{transform:none;opacity:1}}
-}
-
 .home .chapter:first-child img{object-position:65% 32%}
-.home .chapter:first-child .photo{--pan:-3%}
+
 .resultIntro{display:grid;grid-template-columns:40% 1fr;align-items:center;gap:5vw}
 .resultIntro img{aspect-ratio:1.65;object-fit:cover;object-position:50% 20%}
 #community>h2{padding:5vw 5vw 0}
@@ -49,4 +22,43 @@
  .resultIntro img{aspect-ratio:1.36}
  #community>h2{font-size:13vw;padding:7vw 6vw 0}
  #community .giving{padding-top:8vw}
+}
+
+@media(prefers-reduced-motion:no-preference){
+ .home{--frame-ease:cubic-bezier(.22,.62,.22,1);--flow:cubic-bezier(.2,.7,.24,1)}
+ .home .poster clipPath path{animation-duration:1s;animation-delay:calc(var(--n)*.06s)}
+ .home .poster image{animation-name:rest;animation-duration:2s}
+ .home .point{animation:land .62s .78s backwards}
+ .home .caption{animation:lift .88s .4s backwards}
+ .home .answer{animation:lift .46s var(--flow)}
+ .home .prepared{overflow:hidden;--pan:-7%;--edge:inset(0 34% 0 0)}
+ .home .chapter:nth-child(even) .prepared,.home .resultIntro .prepared,.home .outro .prepared{--edge:inset(0 0 0 34%);--pan:7%}
+ .home .prepared:not(.revealed){clip-path:var(--edge)}
+ .home .prepared:not(.revealed) img{transform:translateX(var(--pan)) scale(1.18)}
+ .home .prepared.revealed{animation:unfold 1.45s var(--frame-ease) backwards}
+ .home .prepared.revealed img{animation:glide 2.55s cubic-bezier(.2,.48,.24,1) backwards}
+ .home .chapter>div,.home .giving>div,.home .split>div+div,.home .partner:nth-child(even),.home .local>div:last-child{--side:clamp(56px,8vw,155px)}
+ .home .chapter:nth-child(even)>div,.home .split h2,.home #team h2,.home #results h2,.home #community h2,.home .partner:nth-child(odd),.home .local>div{--side:clamp(-155px,-8vw,-56px)}
+ .home .chapter .enter .eyebrow{animation:arrive .88s var(--flow) backwards}
+ .home .chapter .enter em,.home .split h2.enter em,.home #team h2.enter,.home #results h2.enter,.home #community h2.enter{animation:arrive 1.06s .06s var(--flow) backwards}
+ .home .chapter .enter em+em,.home .split h2.enter em+em{animation-delay:.16s}
+ .home .chapter .enter p,.home .chapter .enter a,.home .outro .enter{animation:lift .82s .18s var(--flow) backwards}
+ .home .chapter .enter a{animation-delay:.25s}
+ .home .chapter .enter .eyebrow:after,.home .ledger article.enter:before{animation:rule 1.1s var(--frame-ease) backwards;transform-origin:left}
+ .home .split>div+div.enter,.home .giving>div.enter,.home .local>div.enter{animation:arrive 1s var(--flow) backwards}
+ .home .ledger article.enter b{animation:digit .94s calc(.04s + var(--index)*.055s) var(--flow) backwards}
+ .home .ledger article.enter :is(h3,p){animation:lift .8s .12s var(--flow) backwards}
+ .home .partner.enter{animation:arrive 1.12s var(--flow) backwards}
+ .home .bench .partner.enter{--side:0px;animation:lift .88s var(--flow) backwards}
+ .home .partner.enter:nth-child(even){animation-delay:.09s}
+ .home .partner.enter img{animation:rest 1.65s var(--flow) backwards}
+ .home .enter:focus-within,.home .enter a:focus{animation:none}
+ @media(hover:none){.home .partner.enter img{filter:none;transition:filter 1.25s .15s ease}}
+ @keyframes unfold{from{clip-path:var(--edge)}to{clip-path:inset(0)}}
+ @keyframes glide{from{transform:translateX(var(--pan)) scale(1.18)}to{transform:translateX(0) scale(1)}}
+ @keyframes rest{from{transform:scale(1.115)}to{transform:scale(1)}}
+ @keyframes land{from{opacity:0;transform:scale(1.45)}to{opacity:1;transform:scale(1)}}
+ @keyframes arrive{from{opacity:.15;transform:translateX(var(--side))}to{opacity:1;transform:translateX(0)}}
+ @keyframes lift{from{opacity:.22;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+ @keyframes rule{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 }

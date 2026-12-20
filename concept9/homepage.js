@@ -16,6 +16,7 @@ function paint(){
  document.body.classList.toggle('away',y>height*(away ? .32 : .48))
  const t=limit(y/(.58*height))
  poster.style.setProperty('--ink',motion.matches?1:1-t*t*(3-2*t))
+ poster.style.setProperty('--push',motion.matches?1:1+.065*t*t*(3-2*t))
  rail.style.setProperty('--read',motion.matches?0:limit(y/length))
 }
 function schedule(){if(!frame)frame=requestAnimationFrame(paint)}
@@ -24,41 +25,53 @@ addEventListener('resize',schedule)
 addEventListener('pageshow',schedule)
 paint()
 
-// Observe the still frames, not the moving photographs. Each entrance runs once.
-if('IntersectionObserver' in window){
- const scenes=new IntersectionObserver(entries=>{
-  for(const {target,isIntersecting,intersectionRatio} of entries){
-   if(!isIntersecting||intersectionRatio<.16)continue
-   scenes.unobserve(target)
-   const img=target.querySelector('img')
-   const start=()=>target.classList.add('settled')
-   if(img.complete)start()
-   else{
-    img.addEventListener('load',start,{once:true})
-    img.addEventListener('error',start,{once:true})
-   }
-  }
- },{threshold:.16})
- const headings=new IntersectionObserver(entries=>{
-  for(const {target,isIntersecting} of entries){
-   if(!isIntersecting)continue
-   headings.unobserve(target)
-   if(!motion.matches)target.classList.add('enter')
-  }
- },{rootMargin:'0px 0px -6% 0px'})
- if(!motion.matches){
-  all('.chapter .photo,.wide .photo,.giving figure').forEach(f=>{
-   f.classList.add('framed')
-   scenes.observe(f)
-  })
-  all('.chapter h2,.split h2,#results h2,#team h2,.ledger article,.partners:not(.bench) .partner').forEach(el=>headings.observe(el))
- }
- motion.addEventListener('change',()=>{
-  if(motion.matches){
-   scenes.disconnect()
-   headings.disconnect()
-   all('.framed,.enter').forEach(t=>t.classList.remove('framed','enter'))
-  }
+
+// Observe the frame, never the translated image. Keep the timing independent of swipe speed.
+const frames=all('.chapter .photo,.resultIntro figure,.giving figure,.outro .photo')
+const elements=all('.chapter>div,.split h2,.split>div+div,#results h2,.ledger article,#team h2,.partner,#community h2,.giving>div,.local>div,.outro>div')
+let scenes, entrances
+function configure(){
+ scenes?.disconnect()
+ entrances?.disconnect()
+ if(motion.matches||!('IntersectionObserver' in window)){
+  frames.forEach(el=>el.classList.remove('prepared','revealed'))
+  elements.forEach(el=>el.classList.remove('enter'))
   paint()
+  return
+ }
+ scenes=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+   if(!entry.isIntersecting||entry.intersectionRatio<.13)continue
+   const el=entry.target
+   scenes.unobserve(el)
+   const img=el.querySelector('img')
+   const start=()=>{if(!motion.matches)el.classList.add('revealed')}
+   if(img.complete)start()
+   else img.addEventListener('load',start,{once:true})
+  }
+ },{threshold:.13})
+ entrances=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+   if(!entry.isIntersecting)continue
+   entrances.unobserve(entry.target)
+   if(!motion.matches)entry.target.classList.add('enter')
+  }
+ },{rootMargin:'0px 0px -40px 0px'})
+ frames.forEach(el=>{el.classList.add('prepared');scenes.observe(el)})
+ elements.forEach(el=>entrances.observe(el))
+ paint()
+}
+configure()
+motion.addEventListener('change',configure)
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+ poster.addEventListener('pointermove',event=>{
+  if(motion.matches)return
+  const r=poster.getBoundingClientRect()
+  poster.style.setProperty('--dx',((event.clientX-r.left)/r.width-.5)*10+'px')
+  poster.style.setProperty('--dy',((event.clientY-r.top)/r.height-.5)*6+'px')
+ })
+ poster.addEventListener('pointerleave',()=>{
+  poster.style.removeProperty('--dx')
+  poster.style.removeProperty('--dy')
  })
 }
