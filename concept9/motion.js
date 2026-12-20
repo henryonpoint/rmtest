@@ -29,7 +29,7 @@ function update(){
  if(motion.matches)return
  if(y<opening.offsetHeight+160){
   const progress=Math.min(1,Math.max(0,y/opening.offsetHeight))
-  all('.drift').forEach((el,i)=>el.setAttribute('transform','translate(0 '+progress*(i?55:34)+')'))
+  all('.drift').forEach((el,i)=>el.setAttribute('transform','translate(0 '+progress*(i?16:12)+')'))
   q('.point').style.transform='rotate('+progress*90+'deg)'
  }
  photos.forEach(photo=>{
@@ -60,5 +60,5 @@ if('IntersectionObserver'in window&&!motion.matches){
   const isPic=target.matches('figure,.partner')
   target.animate(isPic?[{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0)'}]:[{opacity:0,transform:'translateY(45px)'},{opacity:1,transform:'none'}],{duration:isPic?1100:830,delay:target.matches('p,.partner+.partner')?105:0,easing:'cubic-bezier(.16,.8,.2,1)',fill:'backwards'})
  }),{threshold:.1})
- all('.chapter h2,.chapter p,.chapter .eyebrow,.partner,.wide h2,.local>div,.split h2,#team h2,.outro h2,.offices article,.split details').forEach(el=>observer.observe(el))
+ all('.chapter h2,.chapter p,.chapter .eyebrow,.partner,.wide h2,.local>div,.split h2,#team h2,.outro h2,.offices article').forEach(el=>observer.observe(el))
 }
