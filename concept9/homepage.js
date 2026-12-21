@@ -7,13 +7,24 @@ panel.onclick=e=>{if(e.target.closest('a'))panel.close()}
 
 const poster=q('.poster'), rail=q('.readline'), opening=q('.opening')
 const limit=n=>Math.max(0,Math.min(n,1))
+const phone=matchMedia('(max-width:760px), (pointer:coarse) and (max-width:1024px)')
+const chapters=all('.chapter .photo')
 let frame=0
 function paint(){
  frame=0
  const y=Math.max(0,scrollY), height=opening.offsetHeight
  const length=Math.max(1,document.documentElement.scrollHeight-innerHeight)
- const away=document.body.classList.contains('away')
- document.body.classList.toggle('away',y>height*(away ? .32 : .48))
+ // Measure stationary frames before writing transforms. No CSS timeline dependency on phones.
+ const boxes=phone.matches&&!motion.matches?chapters.map(el=>el.getBoundingClientRect()):[]
+ const viewport=innerHeight
+ boxes.forEach(({top,height:h},i)=>{
+  if(top>=viewport||top+h<=0)return
+  const p=limit((viewport-top)/(viewport+h))
+  const distance=1-2*p
+  const side=i%2?-1:1
+  const image=chapters[i].querySelector('img')
+  image.style.transform='translate3d('+(-side*distance*7)+'%,'+(-distance*4)+'%,0) scale('+(1+.18*Math.hypot(distance,.16))+')'
+ })
  const t=limit(y/(.58*height))
  poster.style.setProperty('--ink',motion.matches?1:1-t*t*(3-2*t))
  poster.style.setProperty('--push',motion.matches?1:1+.105*t*t*(3-2*t))
@@ -31,6 +42,11 @@ const frames=all('.chapter .photo,.resultIntro figure,.giving figure,.outro .pho
 const elements=all('.chapter>div,.split h2,.split details,#results h2,.ledger article,#team h2,.partner,#community h2,.giving>div,.local>div,.outro>div')
 let scenes, entrances
 function configure(){
+ chapters.forEach(el=>{
+  el.parentElement.classList.toggle('stage-copy',phone.matches&&!motion.matches&&'IntersectionObserver' in window)
+  el.querySelector('img').style.removeProperty('transform')
+  if(phone.matches)el.classList.remove('prepared','revealed')
+ })
  scenes?.disconnect()
  entrances?.disconnect()
  if(motion.matches||!('IntersectionObserver' in window)){
@@ -45,7 +61,7 @@ function configure(){
    const el=entry.target
    scenes.unobserve(el)
    const img=el.querySelector('img')
-   const start=()=>{if(!motion.matches)el.classList.add('revealed')}
+   const start=()=>{if(!motion.matches&&el.classList.contains("prepared"))el.classList.add('revealed')}
    if(img.complete)start()
    else img.addEventListener('load',start,{once:true})
   }
@@ -56,15 +72,21 @@ function configure(){
    if(!entry.isIntersecting)continue
    if(entry.target.matches("details"))entry.target.style.setProperty("--delay",`${Math.min(delay++,4)*70}ms`)
    entrances.unobserve(entry.target)
-   if(!motion.matches)entry.target.classList.add('enter')
+   const target=entry.target.matches(".chapter h2")?entry.target.parentElement:entry.target
+   if(!motion.matches)target.classList.add('enter')
   }
- },{rootMargin:'0px 0px -40px 0px'})
- frames.forEach(el=>{el.classList.add('prepared');scenes.observe(el)})
- elements.forEach(el=>entrances.observe(el))
+ },{rootMargin:phone.matches?'0px 0px -108px 0px':'0px 0px -40px 0px'})
+ frames.forEach(el=>{
+  if(phone.matches&&chapters.includes(el))return
+  el.classList.add('prepared')
+  scenes.observe(el)
+ })
+ elements.forEach(el=>entrances.observe(phone.matches&&el.matches('.chapter>div')?el.querySelector('h2'):el))
  paint()
 }
 configure()
 motion.addEventListener('change',configure)
+phone.addEventListener('change',configure)
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){
  poster.addEventListener('pointermove',event=>{
   if(motion.matches)return

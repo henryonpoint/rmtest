@@ -8,8 +8,20 @@
 .home .partner:hover img,.home .partner:focus img{scale:1.018}
 .home .partner img{transition:filter .6s ease,scale .9s ease}
 .home .ledger article:before{height:2px;width:2.5em;transform:scaleX(1)}
-.home .dock{transition:opacity .32s ease,transform .48s var(--ease),visibility .48s}
-.home:not(.away) .dock:not(:focus-within){opacity:0;transform:translateY(12px)}
+/* Keep the two contact links available from the first paint. */
+.home:not(.away) .dock:not(:focus-within){transform:none;visibility:visible}
+html:has(.home){scroll-padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+@media(max-width:760px) and (orientation:portrait){
+ .home .poster{max-width:calc((100svh - var(--head) - 22.5vw - 138px - env(safe-area-inset-bottom)) * 1.08)}
+}
+@media(orientation:landscape){
+ .home .poster{max-width:calc((100svh - var(--head) - 10vw - 90px - env(safe-area-inset-bottom)) * 3.48)}
+}
+@media(orientation:landscape) and (max-height:500px){
+ .home .poster{margin-block:1vw 1.5vw;max-width:calc((100svh - var(--head) - 7vw - 76px - env(safe-area-inset-bottom)) * 3.48)}
+ .home .dock{left:auto;bottom:calc(10px + env(safe-area-inset-bottom))}
+ .home .dock a{padding:10px 16px}
+}
 .home .chapter:first-child img{object-position:65% 32%}
 
 .resultIntro{display:grid;grid-template-columns:40% 1fr;align-items:center;gap:5vw}
@@ -112,4 +124,11 @@
    @keyframes recede{from{scale:1;opacity:1}to{scale:.945;opacity:.54}}
   }
  }
+}
+
+@media(prefers-reduced-motion:no-preference){
+ /* Hold the opening copy at its first keyframe until the heading clears the contact bar. */
+ .home .stage-copy>div:not(.enter):not(:focus-within){opacity:0}
+ .home .stage-copy .enter{--side:18vw}
+ .home .stage-copy:nth-child(even) .enter{--side:-18vw}
 }
