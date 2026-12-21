@@ -38,8 +38,31 @@ paint()
 
 
 // Observe the frame, never the translated image. Keep the timing independent of swipe speed.
-const frames=all('.chapter .photo,.resultIntro figure,.giving figure,.outro .photo')
-const elements=all('.chapter>div,.split h2,.split details,#results h2,.ledger article,#team h2,.partner,#community h2,.giving>div,.local>div,.outro>div')
+const frames=all('.chapter .photo,.giving figure,.outro .photo')
+const elements=all('.chapter>div,.split h2,.split details,#community h2,.giving>div,.local>div,.outro>div')
+// Stage before the first visible frame. Re-entering the viewport never rewinds a card.
+const arrivals=all('#results h2,.resultIntro figure,.ledger article,#team h2,#team .partner')
+let reveal
+function setupArrivals(){
+ reveal?.disconnect()
+ arrivals.forEach(el=>el.classList.remove('arrival','waiting','arrived'))
+ if(motion.matches||!('IntersectionObserver' in window))return
+ const below=arrivals.filter(el=>el.getBoundingClientRect().top>=innerHeight)
+ reveal=new IntersectionObserver((entries,observer)=>{
+  for(const {target,isIntersecting} of entries){
+   if(!isIntersecting||observer!==reveal)continue
+   observer.unobserve(target)
+   target.classList.replace('waiting','arrived')
+  }
+ })
+ below.forEach(el=>{
+  el.classList.add('arrival','waiting')
+  reveal.observe(el)
+ })
+}
+setupArrivals()
+motion.addEventListener('change',setupArrivals)
+
 let scenes, entrances
 function configure(){
  chapters.forEach(el=>{
