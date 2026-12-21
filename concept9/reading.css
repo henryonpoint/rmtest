@@ -1,0 +1,35 @@
+.reading .lead{padding:clamp(42px,6vw,110px) 5vw;display:grid;grid-template-columns:1.35fr 1fr;gap:5vw;align-items:center}
+.reading .lead h1{font-size:clamp(50px,7.45vw,170px);line-height:.97;letter-spacing:-.069em;text-wrap:balance;margin: .28em 0}
+.reading .lead h1:after{content:"";display:inline-block;width:.15em;height:.15em;margin-left:.045em;background:var(--red)}
+.reading .lead p{font-size:clamp(18px,1.58vw,34px);line-height:1.38;letter-spacing:-.024em;max-width:42ch;color:#ddd}
+.reading .lead img{width:100%;aspect-ratio:1.2;object-fit:cover}
+.reading .lead.plain{display:block;max-width:90em}
+.reading .plain p{max-width:58ch}
+.reading .paper{padding:clamp(38px,6vw,120px) 5vw;display:grid;grid-template-columns:24% minmax(0,1fr);gap:7vw}
+.paper aside{position:sticky;top:4vw;align-self:start}
+.paper aside a{font-weight:650;display:block;padding:.85em 0;border-bottom:1px solid #0003}
+.paper aside a:hover,.directory-list a:hover,.paper article p a:hover{color:#bc200e}
+.paper article{max-width:70em;min-width:0}
+.paper article h2{font-size:clamp(30px,3.45vw,84px);line-height:1.06;letter-spacing:-.055em;margin-bottom:.5em;text-wrap:balance}
+.paper section+section{border-top:1px solid #0004;margin-top:clamp(32px,4vw,80px);padding-top:clamp(32px,4vw,80px)}
+.paper article p{max-width:64ch;font-size:clamp(18px,1.45vw,32px)}
+.paper article p+p{margin-top:1em}
+.paper article p a{text-decoration:underline;text-underline-offset:.14em}
+.paper article .btn{margin-top:2.3em}
+.directory-list a,.outcome{display:flex;align-items:center;gap:1em;justify-content:space-between;padding:1.05em 0;border-bottom:1px solid #0003;font-size:clamp(17px,1.52vw,34px);font-weight:620;line-height:1.26;letter-spacing:-.025em}
+.directory-list a:after{content:"→";color:#bf230e;transition:transform .25s}
+.directory-list a:hover:after{transform:translateX(.15em)}
+.outcome{display:grid;grid-template-columns:5em 1fr;font-weight:480}
+.outcome strong{font-size:1.45em;color:#b8210e;letter-spacing:-.055em}
+.paper blockquote{margin:0 0 .8em;font-size:clamp(27px,3vw,66px);line-height:1.19;font-weight:580;letter-spacing:-.04em}
+.paper .credit{font-weight:650}
+@media(max-width:850px){
+ .reading .lead,.reading .paper{display:block;padding:40px 6vw}
+ .reading .lead h1{font-size:clamp(39px,11vw,82px);overflow-wrap:anywhere}
+ .reading .lead figure{margin-top:28px}
+ .reading .lead img{aspect-ratio:1.65}
+ .paper aside{position:static;margin:0 0 32px;display:flex;flex-wrap:wrap;gap:0 18px;font-size:15px}
+ .paper aside a{padding:.5em 0}
+ .outcome{grid-template-columns:4.2em 1fr;gap:.8em}
+ .outcome strong{font-size:1.2em}
+}
