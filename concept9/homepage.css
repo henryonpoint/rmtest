@@ -28,19 +28,19 @@
  .home{--frame-ease:cubic-bezier(.22,.62,.22,1);--flow:cubic-bezier(.2,.7,.24,1)}
  /* Two beats, then the period. Keep the final portrait crops exact. */
  .home .poster clipPath path{animation:none}
- .home .we,.home .fight .mono{animation:impact .76s cubic-bezier(.15,.82,.17,1) backwards}
- .home .we{--offset-x:-16%;--cut:inset(0 85% 0 0);transform-origin:right center}
- .home .fight .mono{--offset-x:12%;--cut:inset(0 0 0 85%);transform-origin:left center;animation-delay:.19s}
+ /* Half a viewport plus half a word clears the edge even in the stacked layout. */
+ .home .we,.home .fight .mono{animation:sweep-in .92s cubic-bezier(.32,.02,.09,1) backwards}
+ .home .we{--start:calc(-50vw - 50%)}
+ .home .fight .mono{--start:calc(50vw + 50%);animation-duration:.8s;animation-delay:.14s}
  .home .poster image{animation:focus-in 1.6s var(--flow) backwards}
- .home .fight image{animation-delay:.19s}
- .home .point{animation:land .44s .64s cubic-bezier(.16,.82,.22,1) backwards}
+ .home .fight image{animation-delay:.14s}
+ .home .point{animation:land .38s .9s cubic-bezier(.16,.82,.22,1) backwards}
  .home .caption{animation:none}
- .home .caption p,.home .caption a{animation:lift .82s .48s var(--flow) backwards}
- .home .caption a{animation-delay:.6s}
- @keyframes impact{
-  from{opacity:0;clip-path:var(--cut);transform:translateX(var(--offset-x)) scale(1.18)}
-  50%{opacity:1;clip-path:inset(0)}
-  to{clip-path:inset(0);transform:none}
+ .home .caption p,.home .caption a{animation:lift .82s .68s var(--flow) backwards}
+ .home .caption a{animation-delay:.8s}
+ @keyframes sweep-in{
+  from{transform:translateX(var(--start))}
+  to{transform:translateX(0)}
  }
  @keyframes focus-in{from{transform:scale(1.24)}to{transform:none}}
  .home .answer{animation:lift .46s var(--flow)}
