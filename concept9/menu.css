@@ -27,3 +27,14 @@ header .menu:hover,#nav .close:hover,#nav a:hover{color:var(--red)}
  .menuTop .brand{width:60vw}
 }
 @media(prefers-reduced-motion:reduce){#nav[open]{animation:none}#nav nav a:hover{transform:none}}
+
+/* Keep navigation available without covering section links or sidebars. */
+body>header{position:sticky;top:0;z-index:8;background:#000}
+html{scroll-padding-top:var(--head)}
+@media(max-width:760px) and (orientation:portrait) and (min-aspect-ratio:3/5){
+ html:has(.home){--head:58px}
+}
+.story aside,.reading .paper aside{top:calc(var(--head) + 2vw)}
+@media(min-width:761px) and (min-height:611px) and (aspect-ratio > 6/5){
+ .home .chapter{top:var(--head);height:max(calc(100svh - var(--head)),48vw)}
+}
