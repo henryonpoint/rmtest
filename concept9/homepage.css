@@ -24,6 +24,12 @@ html:has(.home){scroll-padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 }
 .home .chapter:first-child img{object-position:65% 32%}
 
+#team .roster{margin:5vw 0 3.5vw;padding-top:5vw}
+.home .bench .partner span{font-size:2.25vw;gap:.3em;text-wrap:balance}
+@media(max-width:760px){
+ #team .roster{margin:10vw 0 7vw;padding-top:10vw}
+ .home .bench .partner span{font-size:4.85vw}
+}
 .resultIntro{display:grid;grid-template-columns:40% 1fr;align-items:center;gap:5vw}
 .resultIntro img{aspect-ratio:1.65;object-fit:cover;object-position:50% 20%}
 #community>h2{padding:5vw 5vw 0}
@@ -74,13 +80,29 @@ html:has(.home){scroll-padding-bottom:calc(88px + env(safe-area-inset-bottom))}
  .home .split details.enter:not(:focus-within):not(:target){animation:arrive .84s var(--flow) backwards;animation-delay:var(--delay,0s)}
  /* Keep amounts, portraits and captions together. Stage only offscreen items. */
  .home .resultIntro figure{overflow:hidden}
- .home .arrival.waiting:not(:focus-within){opacity:.18;transform:translateY(22px)}
- .home .arrival.arrived{transition:opacity .72s ease-out,transform .94s var(--flow)}
+ .home .arrival{--travel-x:0px;--travel-y:clamp(40px,5vw,76px);--beat:0s}
+ .home .arrival:is(h2){--travel-x:clamp(-112px,-9vw,-44px);--travel-y:0px}
+ .home .partners:not(.bench) .arrival{--travel-x:-9%;--travel-y:24px}
+ .home .partners:not(.bench) .arrival:nth-child(even){--travel-x:9%}
+ .home .arrival.waiting:not(:focus-within){
+  opacity:.1;transform:translate3d(var(--travel-x),var(--travel-y),0)
+ }
+ .home .arrival.arrived{
+  transition:opacity .85s ease-out var(--beat),transform 1.22s cubic-bezier(.21,.65,.23,1) var(--beat)
+ }
+ @media(min-width:761px){
+  .home :is(.ledger,.partners) .arrival:nth-child(even){--beat:.085s}
+  .home .bench .arrival:nth-child(3n+1){--beat:0s}
+  .home .bench .arrival:nth-child(3n+2){--beat:.085s}
+  .home .bench .arrival:nth-child(3n){--beat:.17s}
+ }
  .home .resultIntro figure.arrival.waiting{transform:none}
- .home .resultIntro figure.waiting img{transform:scale(1.055)}
- .home .resultIntro figure.arrived img{transition:transform 1.55s var(--frame-ease)}
+ .home .resultIntro figure.waiting img{transform:translateX(-5%) scale(1.16)}
+ .home .resultIntro figure.arrived img{transition:transform 2s var(--frame-ease)}
+ .home .partner.waiting:not(:focus-within) img{transform:scale(1.11)}
+ .home .partner.arrived img{transition:transform 1.95s var(--frame-ease) var(--beat),filter .6s ease,scale .9s ease}
  .home .ledger article.waiting:before{transform:scaleX(0)}
- .home .ledger article.arrived:before{transition:transform .94s var(--frame-ease)}
+ .home .ledger article.arrived:before{transition:transform 1.15s var(--frame-ease) var(--beat)}
  .home .outro .enter{animation:none}
  .home .outro .enter h2{animation:lift 1s var(--flow) backwards}
  .home .outro .enter a.btn{animation:lift .88s .18s var(--flow) backwards}
