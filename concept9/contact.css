@@ -1,0 +1,48 @@
+.intake{display:grid;grid-template-columns: .82fr 1.18fr;align-items:start;gap:5vw;padding:4vw 5vw 8vw}
+.intake [hidden]{display:none!important}
+.intro-contact{padding-top:1vw}
+.intake h1{font-size:clamp(60px,7vw,160px)}
+.intake h1 span,.ways span{color:var(--red)}
+.intro-contact p{max-width:29ch;margin:1.4em 0 2em;font-size:clamp(18px,1.65vw,38px);line-height:1.35}
+.ways>*{display:flex;align-items:center;width:100%;gap:.55em;padding:.84em 0;letter-spacing:-.04em;font-size:clamp(19px,2.05vw,44px);font-weight:630;border-top:1px solid #555;text-align:left}
+.ways>*:last-child{border-bottom:1px solid #555}
+.ways small{font-size:.7em;color:#ddd;letter-spacing:-.02em}
+.ways span{margin-left:auto}
+.ways button[aria-pressed=true],.ways>*:hover{color:#ff6046}
+.intake #request,.intake .compose{padding:clamp(26px,3vw,74px);margin:0;min-width:0;scroll-margin-top:14px}
+.intake h2{font-size:clamp(36px,3.6vw,90px);letter-spacing:-.058em;line-height:1.02;text-wrap:balance}
+.intake h2:focus{outline:none}
+.intake .note,.intake .compose p{margin:1em 0 1.6em;font-size:clamp(16px,1.13vw,26px);line-height:1.45}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:21px 1.4vw}
+.full{grid-column:1/-1}
+.intake label{font-weight:630;font-size:clamp(15px,1.08vw,24px);letter-spacing:-.018em}
+.intake label span{font-weight:400;color:#555}
+.fields :is(input,select,textarea){display:block;border:1px solid #aaa;border-radius:0;background:#fff;color:#141414;width:100%;min-width:0;font:400 clamp(16px,1.13vw,26px)/1.38 Geist,Arial,sans-serif;padding:12px 10px;margin-top:6px}
+.fields textarea{resize:vertical}
+.fields :focus{outline:2px solid #181818;outline-offset:0}
+#smsPermission{display:block;margin-top:1.2em;font-weight:450}
+#smsPermission input{width:1.1em;height:1.1em;accent-color:#be210b}
+.intake .btn{cursor:pointer;font-size:clamp(18px,1.5vw,34px);margin-top:1.3em}
+.intake .fineprint{font-size:clamp(14px,1vw,22px);margin-top:1.2em;color:#484848}
+.fineprint a,#edit{text-decoration:underline;text-underline-offset:.2em}
+#summary{white-space:pre-wrap;overflow-wrap:anywhere;border-left:3px solid var(--red);padding-left:1.2em;line-height:1.65}
+.reviewActions{display:flex;flex-wrap:wrap;align-items:baseline;gap:20px}
+#response:not(:empty){margin-top:1em}
+@media(max-width:960px){
+ .intake{display:block;padding:6vw 5vw 13vw}
+ .intro-contact{margin-bottom:28px}
+ .intake h1{font-size:clamp(48px,12vw,84px)}
+ .intro-contact .eyebrow{margin-bottom:16px}
+ .intro-contact p{max-width:38ch;margin:1em 0 1.3em}
+ .ways{display:flex;gap:8px}
+ .ways>*{border:1px solid #555;padding:12px 10px;font-size:clamp(16px,2.7vw,22px);justify-content:center;width:auto;flex:1;line-height:1.1;text-align:center;min-height:48px}
+ .ways button:first-child{flex:2.25}
+ .ways button[aria-pressed=true]{background:#d5260c;color:white;border-color:transparent}
+ .ways span,.ways small{display:none}
+ .intake #request,.intake .compose{padding:6vw}
+ .intake .btn{font-size:17px}
+}
+@media(max-width:600px){.fields{grid-template-columns:1fr;gap:16px}.intake h2{font-size:clamp(30px,8vw,42px)}.ways>*{padding:12px 5px}}
+#copy{text-decoration:underline;text-underline-offset:.2em}
+.intake :is(input,textarea,select,button,a){scroll-margin-bottom:100px}
+@media(max-width:600px){.intake .btn{font-size:16px;gap:.6em}}
